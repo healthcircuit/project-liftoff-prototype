@@ -1,0 +1,2 @@
+- Do only what's asked. Answer "can you...?" with yes or no.
+- Use the fewest sentences, and the fewest words per sentence.

@@ -1,0 +1,46 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: #c6f6fd;
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+}
+
+#root {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+/* Sizes use --u, 1% of the screen width, so the design scales as one piece. */
+.screen {
+  --w: min(440px, 60dvh);
+  --u: calc(var(--w) / 100);
+  --blue: #0062f0;
+  --line: #6f8ff0;
+  --muted: #5a4585;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--w);
+  height: calc(var(--w) * 1.486);
+  background: #fff;
+  border: calc(var(--u) * 0.7) solid #210a7c;
+  border-radius: calc(var(--u) * 4);
+}
+
+/* On phones the device is the frame. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .screen {
+    --w: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .screen .overlay {
+    border-radius: 0;
+  }
+}
