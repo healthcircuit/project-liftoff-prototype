@@ -1,30 +1,14 @@
 import { ChevronRight, Moon } from 'lucide-react'
+import { Row, Screen } from '../composite-components/index.js'
+import { DateHeading, Stack, Tile } from '../core-components/index.js'
 import { AppleLeaf, Document, Drop, Scale } from '../icons.jsx'
-import { href } from '../router.js'
 import { litres, store } from '../store.js'
-import { Row, Screen } from '../ui.jsx'
-
-function Tile({ icon: Icon, title, value, sub, to }) {
-  return (
-    <a className="tile" href={href(to)}>
-      <Icon />
-      <span>
-        <b>{title}</b>
-        <strong>{value}</strong>
-        {sub && <small>{sub}</small>}
-      </span>
-    </a>
-  )
-}
 
 export function Home({ notifications }) {
   const left = 2000 - store.water
   return (
     <Screen tab="Home" notifications={notifications}>
-      <div className="today">
-        <h1>Today</h1>
-        <span>18 Jan 2027</span>
-      </div>
+      <DateHeading title="Today" date="18 Jan 2027" />
       <div className="tiles">
         <Tile
           icon={Moon}
@@ -41,7 +25,7 @@ export function Home({ notifications }) {
           to="02.6"
         />
       </div>
-      <div className="stack home-rows">
+      <Stack className="home-rows">
         <Row
           icon={AppleLeaf}
           title="Nutrition"
@@ -72,7 +56,7 @@ export function Home({ notifications }) {
           to="02.3.3"
           chevron={false}
         />
-      </div>
+      </Stack>
     </Screen>
   )
 }

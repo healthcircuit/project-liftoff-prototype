@@ -1,9 +1,21 @@
 import { useState } from 'react'
 import { Bell, ClipboardPlus, Download, Leaf, LogOut, Pill, ShieldCheck, Trash2 } from 'lucide-react'
-import { Bubble, Document, Inhaler, Lungs, Person, ZipFolder } from '../icons.jsx'
-import { href } from '../router.js'
+import { Row, Screen, Sheet, Source, SwitchList } from '../composite-components/index.js'
+import {
+  Badge,
+  Button,
+  Card,
+  Facts,
+  Menu,
+  Notice,
+  PersonCard,
+  SectionTitle,
+  Stack,
+  Text,
+  TextBlock,
+} from '../core-components/index.js'
+import { Bubble, Inhaler, Lungs, Person, ZipFolder } from '../icons.jsx'
 import { resetStore, store } from '../store.js'
-import { Badge, Button, Facts, Menu, Notice, Row, Screen, Sheet } from '../ui.jsx'
 
 const updateInChat = (
   <Button to="04.4" icon={Bubble}>
@@ -15,18 +27,18 @@ export function Profile() {
   return (
     <Screen tab="Profile" footer={updateInChat}>
       {/* The wireframes show no way into Account settings, so the profile header opens it. */}
-      <a className="person" href={href('04.5')} aria-label="Ananya Singh, account settings">
-        <span>AS</span>
-        <div>
-          <h1>Ananya Singh</h1>
-          <p>32 years · Patna</p>
-        </div>
-      </a>
-      <div className="stack">
+      <PersonCard
+        initials="AS"
+        name="Ananya Singh"
+        detail="32 years · Patna"
+        to="04.5"
+        label="Ananya Singh, account settings"
+      />
+      <Stack>
         <Row icon={Person} title="Personal details" sub="Age, height and blood group" to="04.1" />
         <Row icon={ClipboardPlus} title="Medical history & allergies" sub="1 condition · 1 allergy" to="04.2" />
         <Row icon={Pill} title="Current medications" sub="1 medication" to="04.3" />
-      </div>
+      </Stack>
     </Screen>
   )
 }
@@ -53,9 +65,9 @@ export function PersonalDetails() {
 export function MedicalHistory() {
   return (
     <Screen tab="Profile" back="04" title="Medical history & allergies" footer={updateInChat}>
-      <h2 className="section muted">Conditions</h2>
+      <SectionTitle muted>Conditions</SectionTitle>
       <Row icon={Lungs} title="Asthma" sub="Diagnosed in 2018" chevron={false} />
-      <h2 className="section muted">Allergies</h2>
+      <SectionTitle muted>Allergies</SectionTitle>
       <Row icon={Leaf} title="Pollen" sub="Sneezing and itchy eyes" chevron={false} />
     </Screen>
   )
@@ -65,8 +77,7 @@ export function Medications() {
   return (
     <Screen tab="Profile" back="04" title="Current medications" footer={updateInChat}>
       <Row icon={Inhaler} title="Salbutamol inhaler" sub="As needed" chevron={false} className="tall" />
-      <h2 className="section muted">Source</h2>
-      <Row icon={Document} title="Prescription" sub="21 Jan 2027" link="View" to="02.1.2" />
+      <Source muted title="Prescription" date="21 Jan 2027" to="02.1.2" />
     </Screen>
   )
 }
@@ -80,7 +91,7 @@ export function Settings({ logout }) {
       overlay={
         logout && (
           <Sheet title="Log out?" close="04.5" centered plain>
-            <p className="logout">Your saved data will still be here when you sign back in.</p>
+            <Text kind="logout">Your saved data will still be here when you sign back in.</Text>
             <Button to="00.1" onClick={resetStore}>
               Log out
             </Button>
@@ -91,18 +102,17 @@ export function Settings({ logout }) {
         )
       }
     >
-      <p className="caption">+91 •••••• {store.phone}</p>
-      <div className="settings">
-        <Menu
-          items={[
-            { icon: Bell, label: 'Notifications', to: '04.5.1' },
-            { icon: ShieldCheck, label: 'Privacy and consent', to: '04.5.2' },
-            { icon: Download, label: 'Export data', to: '04.5.3' },
-            { icon: Trash2, label: 'Delete account', to: '04.5.4', danger: true },
-            { icon: LogOut, label: 'Log out', to: '04.5.5' },
-          ]}
-        />
-      </div>
+      <Text kind="caption">+91 •••••• {store.phone}</Text>
+      <Menu
+        framed
+        items={[
+          { icon: Bell, label: 'Notifications', to: '04.5.1' },
+          { icon: ShieldCheck, label: 'Privacy and consent', to: '04.5.2' },
+          { icon: Download, label: 'Export data', to: '04.5.3' },
+          { icon: Trash2, label: 'Delete account', to: '04.5.4', danger: true },
+          { icon: LogOut, label: 'Log out', to: '04.5.5' },
+        ]}
+      />
     </Screen>
   )
 }
@@ -121,18 +131,12 @@ export function NotificationPreferences() {
   }
   return (
     <Screen tab="Profile" back="04.5" title="Notifications">
-      <div className="switches">
-        {PREFERENCES.map(([key, label, text]) => (
-          <label key={key}>
-            <span>
-              {label}
-              <small>{text}</small>
-            </span>
-            <input type="checkbox" role="switch" checked={on[key]} onChange={() => toggle(key)} />
-          </label>
-        ))}
-        <p>Health details stay hidden on your lock screen.</p>
-      </div>
+      <SwitchList
+        items={PREFERENCES}
+        on={on}
+        onToggle={toggle}
+        note="Health details stay hidden on your lock screen."
+      />
     </Screen>
   )
 }
@@ -140,18 +144,20 @@ export function NotificationPreferences() {
 export function PrivacySettings() {
   return (
     <Screen tab="Profile" back="04.5" title="Privacy and consent">
-      <div className="card active-consent">
+      <Card className="active-consent">
         <h2>
           <ShieldCheck /> Health data consent <Badge kind="active">Active</Badge>
         </h2>
         <p>Health Circuit stores your records and uses AI to update your profile and trackers.</p>
-      </div>
+      </Card>
       <Button kind="underlined">Read privacy policy</Button>
-      <div className="withdraw">
-        <h2>Withdraw consent</h2>
-        <p>This stops AI processing. Your saved records remain in your account.</p>
+      <TextBlock
+        kind="withdraw"
+        title="Withdraw consent"
+        text="This stops AI processing. Your saved records remain in your account."
+      >
         <Button kind="outline">Review withdrawal</Button>
-      </div>
+      </TextBlock>
     </Screen>
   )
 }

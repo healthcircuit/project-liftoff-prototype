@@ -1,21 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Camera,
   Folder,
   FolderPlus,
   Images,
   LoaderCircle,
-  Maximize,
   Pill,
-  Search,
   TriangleAlert,
   Upload,
-  X,
 } from 'lucide-react'
 import xray from '../assets/wrist-xray.jpg'
-import { Copies, Document, Photo, TestTubeLevel } from '../icons.jsx'
-import { href, navigate } from '../router.js'
-import { Badge, Button, Facts, Menu, Notice, Row, Screen, Sheet } from '../ui.jsx'
+import {
+  EmptyScreen,
+  ImageViewer,
+  OriginalFile,
+  Row,
+  ScanCard,
+  Screen,
+  SearchBox,
+  Sheet,
+} from '../composite-components/index.js'
+import { Badge, Button, Card, Facts, Menu, Stack, Text } from '../core-components/index.js'
+import { Copies, Photo, TestTubeLevel } from '../icons.jsx'
+import { navigate } from '../router.js'
 
 const RECORDS = [
   { icon: TestTubeLevel, title: 'Blood test', sub: '18 Jan 2027', to: '02.1.1' },
@@ -62,22 +69,8 @@ export function Records({ added, search = '', banner, sheet, processing, go }) {
         )
       }
     >
-      <div className="search">
-        <Search />
-        <input
-          type="text"
-          placeholder="Search records"
-          aria-label="Search records"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        {query && (
-          <button type="button" aria-label="Clear search" onClick={() => setQuery('')}>
-            <X />
-          </button>
-        )}
-      </div>
-      <div className={added ? 'stack tight' : 'stack'}>
+      <SearchBox label="Search records" value={query} onChange={setQuery} clearable />
+      <Stack className={added ? 'tight' : ''}>
         {found.map((record) => {
           const fresh = added && record === NEW_RECORD
           return (
@@ -89,7 +82,7 @@ export function Records({ added, search = '', banner, sheet, processing, go }) {
             />
           )
         })}
-        {!found.length && <p className="none">No matching records.</p>}
+        {!found.length && <Text kind="none">No matching records.</Text>}
         {processing && (
           <Row
             icon={LoaderCircle}
@@ -100,7 +93,7 @@ export function Records({ added, search = '', banner, sheet, processing, go }) {
           />
         )}
         {banner}
-      </div>
+      </Stack>
     </Screen>
   )
 }
@@ -127,25 +120,15 @@ export const duplicate = (
   />
 )
 
-export function RecordsEmpty() {
-  return (
-    <Screen tab="Health" back="02" title="Medical records" footer={upload}>
-      <Notice icon={FolderPlus} title="No records yet" text="Upload your first report or prescription." />
-    </Screen>
-  )
-}
-
-function Original({ heading, dateLabel, date, name }) {
-  return (
-    <>
-      <h2 className="section">{heading}</h2>
-      <div className="card details">
-        <Facts items={[[dateLabel, date]]} />
-        <Row icon={Document} title={name} link="View PDF" />
-      </div>
-    </>
-  )
-}
+export const RecordsEmpty = () => (
+  <EmptyScreen
+    title="Medical records"
+    footer={upload}
+    icon={FolderPlus}
+    heading="No records yet"
+    text="Upload your first report or prescription."
+  />
+)
 
 export function BloodTest() {
   return (
@@ -158,7 +141,7 @@ export function BloodTest() {
           ['Haemoglobin', '13.5 g/dL'],
         ]}
       />
-      <Original heading="Report details" dateLabel="Report date" date="18 Jan 2027" name="Original report" />
+      <OriginalFile heading="Report details" dateLabel="Report date" date="18 Jan 2027" name="Original report" />
     </Screen>
   )
 }
@@ -166,11 +149,11 @@ export function BloodTest() {
 export function Prescription() {
   return (
     <Screen tab="Health" back="02.1" title="Prescription">
-      <div className="card lines">
+      <Card className="lines">
         <Row title="Medicine A" sub="After breakfast · 5 days" value="1 tablet" chevron={false} />
         <Row title="Medicine B" sub="After dinner · 7 days" value="1 capsule" chevron={false} />
-      </div>
-      <Original heading="Prescription details" dateLabel="Date" date="12 Jan 2027" name="Original prescription" />
+      </Card>
+      <OriginalFile heading="Prescription details" dateLabel="Date" date="12 Jan 2027" name="Original prescription" />
     </Screen>
   )
 }
@@ -178,89 +161,19 @@ export function Prescription() {
 export function XRay() {
   return (
     <Screen tab="Health" back="02.1" title="X-ray">
-      <div className="card xray">
-        <a href={href('02.1.3.1')} aria-label="Expand X-ray">
-          <span>
-            <img src={xray} alt="X-ray of a right wrist" />
-          </span>
-          <Maximize />
-        </a>
-        <h2>Right wrist</h2>
-        <small>Radiologist’s findings</small>
-        <p>No acute fracture or dislocation.</p>
-      </div>
-      <Original heading="Report details" dateLabel="Report date" date="5 Jan 2027" name="Original report" />
+      <ScanCard
+        src={xray}
+        alt="X-ray of a right wrist"
+        to="02.1.3.1"
+        label="Expand X-ray"
+        title="Right wrist"
+        findings="No acute fracture or dislocation."
+      />
+      <OriginalFile heading="Report details" dateLabel="Report date" date="5 Jan 2027" name="Original report" />
     </Screen>
   )
 }
 
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
-
-export function XRayExpanded() {
-  const [view, setView] = useState({ x: 0, y: 0, scale: 1 })
-  const pointers = useRef(new Map())
-  const frame = useRef(null)
-
-  const update = (change) =>
-    setView((old) => {
-      const next = change(old)
-      const scale = clamp(next.scale, 1, 5)
-      const { clientWidth, clientHeight } = frame.current
-      const limitX = (clientWidth * (scale - 1)) / 2
-      const limitY = (clientHeight * (scale - 1)) / 2
-      return { scale, x: clamp(next.x, -limitX, limitX), y: clamp(next.y, -limitY, limitY) }
-    })
-
-  const onPointerDown = (event) => {
-    event.currentTarget.setPointerCapture(event.pointerId)
-    pointers.current.set(event.pointerId, [event.clientX, event.clientY])
-  }
-
-  const onPointerMove = (event) => {
-    const before = pointers.current.get(event.pointerId)
-    if (!before) return
-    const now = [event.clientX, event.clientY]
-    const other = [...pointers.current].find(([id]) => id !== event.pointerId)?.[1]
-    pointers.current.set(event.pointerId, now)
-    if (other) {
-      const gap = (point) => Math.hypot(point[0] - other[0], point[1] - other[1])
-      const ratio = gap(now) / Math.max(gap(before), 1)
-      update((old) => ({ ...old, scale: old.scale * ratio }))
-    } else {
-      update((old) => ({ ...old, x: old.x + now[0] - before[0], y: old.y + now[1] - before[1] }))
-    }
-  }
-
-  const onPointerEnd = (event) => pointers.current.delete(event.pointerId)
-
-  return (
-    <main className="screen viewer">
-      <header>
-        <div>
-          <h1>Right wrist</h1>
-          <p>5 Jan 2027</p>
-        </div>
-        <a href={href('02.1.3')} aria-label="Close">
-          <X />
-        </a>
-      </header>
-      <div
-        className="viewport"
-        ref={frame}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onWheel={(event) => update((old) => ({ ...old, scale: old.scale * Math.exp(-event.deltaY / 500) }))}
-      >
-        <img
-          src={xray}
-          alt="X-ray of a right wrist"
-          draggable="false"
-          style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
-        />
-      </div>
-      <p>Pinch to zoom · Drag to pan</p>
-    </main>
-  )
-}
+export const XRayExpanded = () => (
+  <ImageViewer title="Right wrist" date="5 Jan 2027" src={xray} alt="X-ray of a right wrist" close="02.1.3" />
+)

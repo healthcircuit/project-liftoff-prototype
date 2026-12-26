@@ -1,133 +1,42 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   Camera,
   FilePlus,
   FlaskConical,
   Folder,
-  History,
   Leaf,
   Loader,
   Moon,
-  Plus,
-  Search,
-  Send,
   SquarePen,
   TriangleAlert,
   Utensils,
 } from 'lucide-react'
 import lunch from '../assets/lunch.jpg'
-import { BubbleDots, Cuff, Document, Photo, Scale, TestTubeLevel, WaterDrop } from '../icons.jsx'
-import { href, navigate } from '../router.js'
-import { Menu, Row, Screen, Sheet } from '../ui.jsx'
-
-export const Me = ({ children }) => <p className="bubble me">{children}</p>
-export const Bot = ({ children }) => <p className="bubble bot">{children}</p>
-const Pdf = () => (
-  <p className="bubble me file">
-    <Document /> Blood test.pdf
-  </p>
-)
-
-const history = (
-  <a className="back" href={href('03.2')} aria-label="Chat history">
-    <History />
-  </a>
-)
-
-export function Chat({
-  title = 'Chat',
-  back = history,
-  tab = 'Chat',
-  action,
-  above,
-  empty,
-  attach = true,
-  send = true,
-  tone = '',
-  overlay,
-  dense,
-  children,
-}) {
-  const [sent, setSent] = useState([])
-  const [draft, setDraft] = useState('')
-  const end = useRef(null)
-
-  useEffect(() => {
-    if (sent.length) end.current.scrollIntoView({ block: 'end' })
-  }, [sent])
-
-  const submit = (event) => {
-    event.preventDefault()
-    if (!draft.trim()) return
-    setSent([...sent, draft.trim()])
-    setDraft('')
-  }
-
-  return (
-    <Screen
-      tab={tab}
-      title={title}
-      back={back}
-      overlay={overlay}
-      dense={dense}
-      action={
-        action ??
-        (back === history && (
-          <a className="compose" href={href('03')} aria-label="New chat" onClick={() => setSent([])}>
-            <SquarePen />
-          </a>
-        ))
-      }
-      footer={
-        <>
-          {above}
-          <form className="composer" onSubmit={submit}>
-            {attach ? (
-              <a href={href('03.3')} aria-label="Attach">
-                <Plus />
-              </a>
-            ) : (
-              <button type="button" aria-label="Attach">
-                <Plus />
-              </button>
-            )}
-            <input
-              type="text"
-              placeholder="Message"
-              aria-label="Message"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-            />
-            {(send || draft) && (
-              <button type="submit" className="send" aria-label="Send">
-                <Send />
-              </button>
-            )}
-          </form>
-        </>
-      }
-    >
-      <div className={`messages ${tone}`}>
-        {empty && !sent.length ? empty : children}
-        {sent.map((text, i) => (
-          <Me key={i}>{text}</Me>
-        ))}
-        <span ref={end} />
-      </div>
-    </Screen>
-  )
-}
+import { ChatScreen, LogChat, Row, Screen, SearchBox, Sheet } from '../composite-components/index.js'
+import {
+  Bot,
+  FileMessage,
+  HelpCard,
+  IconButton,
+  Me,
+  Menu,
+  Picture,
+  StatusMessage,
+  Text,
+} from '../core-components/index.js'
+import { BubbleDots, Cuff, Photo, Scale, TestTubeLevel, WaterDrop } from '../icons.jsx'
+import { navigate } from '../router.js'
 
 export function NewChat() {
   return (
-    <Chat
+    <ChatScreen
       empty={
-        <section className="help">
-          <BubbleDots />
-          <h2>How can I help?</h2>
-          <p>Ask a question, log a reading or share a report.</p>
-        </section>
+        <HelpCard
+          icon={BubbleDots}
+          title="How can I help?"
+          text="Ask a question, log a reading or share a report."
+        />
       }
     />
   )
@@ -135,13 +44,13 @@ export function NewChat() {
 
 export function Conversation() {
   return (
-    <Chat>
+    <ChatScreen>
       <Me>What was my last blood test?</Me>
       <Bot>Your latest blood test was on 18 January 2027.</Bot>
       <Row icon={TestTubeLevel} title="Blood test" sub="18 Jan 2027" to="02.1.1" className="narrow" />
       <Me>I have a newer report.</Me>
       <Bot>Tap + to attach it here.</Bot>
-    </Chat>
+    </ChatScreen>
   )
 }
 
@@ -159,46 +68,26 @@ export function ChatHistory() {
     <Screen
       tab="Chat"
       title="Chat history"
-      back={
-        <a className="back" href={href('03')} aria-label="Back">
-          <ArrowLeft />
-        </a>
-      }
-      action={
-        <a className="compose" href={href('03')} aria-label="New chat">
-          <SquarePen />
-        </a>
-      }
+      back={<IconButton to="03" label="Back" icon={ArrowLeft} className="back" />}
+      action={<IconButton to="03" label="New chat" icon={SquarePen} className="compose" />}
     >
-      <div className="search round">
-        <Search />
-        <input
-          type="text"
-          placeholder="Search chats"
-          aria-label="Search chats"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-      </div>
+      <SearchBox round label="Search chats" value={query} onChange={setQuery} />
       {['Today', 'Yesterday'].map((day) => {
         const items = found.filter((chat) => chat[0] === day)
         return (
           items.length > 0 && (
-            <section key={day} className="history">
-              <h2>{day}</h2>
-              <Menu items={items.map(([, label, to]) => ({ icon: BubbleDots, label, to }))} />
-            </section>
+            <Menu key={day} title={day} items={items.map(([, label, to]) => ({ icon: BubbleDots, label, to }))} />
           )
         )
       })}
-      {!found.length && <p className="none">No matching chats.</p>}
+      {!found.length && <Text kind="none">No matching chats.</Text>}
     </Screen>
   )
 }
 
 export function Attachments() {
   return (
-    <Chat
+    <ChatScreen
       overlay={
         <Sheet title="Attach" close="03.1">
           <Menu
@@ -213,7 +102,7 @@ export function Attachments() {
     >
       <Me>I have a newer report.</Me>
       <Bot>Tap + to attach it here.</Bot>
-    </Chat>
+    </ChatScreen>
   )
 }
 
@@ -224,81 +113,65 @@ export function Processing({ go }) {
     return () => clearTimeout(timer)
   }, [go])
   return (
-    <Chat>
+    <ChatScreen>
       <Me>Add this to my records.</Me>
-      <Pdf />
-      <div className="bubble bot reading">
-        <Loader />
-        <p>
-          Reading your report…
-          <small>You can leave this screen.</small>
-        </p>
-      </div>
-    </Chat>
+      <FileMessage name="Blood test.pdf" />
+      <StatusMessage icon={Loader} tone="reading">
+        Reading your report…
+        <small>You can leave this screen.</small>
+      </StatusMessage>
+    </ChatScreen>
   )
 }
 
 export function ActionCards() {
   return (
-    <Chat>
-      <Pdf />
+    <ChatScreen>
+      <FileMessage name="Blood test.pdf" />
       <Bot>Saved to Medical records. I also updated 3 biomarkers.</Bot>
       <Row icon={FilePlus} title="Blood test" sub="21 Jan 2027" to="02.1.4.2" />
       <Row icon={FlaskConical} title="Biomarkers" sub="3 results updated" to="02.3.3" />
-    </Chat>
+    </ChatScreen>
   )
 }
 
 export function Clarification() {
   return (
-    <Chat>
-      <Pdf />
-      <div className="bubble bot alert">
-        <TriangleAlert />
-        <p>
-          I couldn’t read the test date.
-          <br />
-          When was the test done?
-        </p>
-      </div>
+    <ChatScreen>
+      <FileMessage name="Blood test.pdf" />
+      <StatusMessage icon={TriangleAlert} tone="alert">
+        I couldn’t read the test date.
+        <br />
+        When was the test done?
+      </StatusMessage>
       <Me>21 January 2027</Me>
       <Bot>Saved to Medical records.</Bot>
       <Row icon={TestTubeLevel} title="Blood test" sub="21 Jan 2027" to="02.1.4.2" className="narrow" />
-    </Chat>
+    </ChatScreen>
   )
 }
 
 export function RecordClarification() {
   return (
-    <Chat back="02.1" tone="plain">
-      <Pdf />
+    <ChatScreen back="02.1" tone="plain">
+      <FileMessage name="Blood test.pdf" />
       <Bot>I can’t read the test date. When was this blood test done?</Bot>
       <Me>21 January 2027</Me>
       <Bot>Saved to Medical records.</Bot>
       <Row icon={TestTubeLevel} title="Blood test" sub="21 Jan 2027" to="02.1.4.2" />
-    </Chat>
+    </ChatScreen>
   )
 }
 
 export function UpdateProfile() {
   return (
-    <Chat>
+    <ChatScreen>
       <Me>I’m allergic to pollen.</Me>
       <Bot>What symptoms do you get?</Bot>
       <Me>Sneezing and itchy eyes.</Me>
       <Bot>Added pollen to your allergies.</Bot>
       <Row icon={Leaf} title="Pollen" sub="Sneezing and itchy eyes" to="04.2" className="narrow" />
-    </Chat>
-  )
-}
-
-function LogChat({ back, me, bot, send, ...row }) {
-  return (
-    <Chat back={back} tone="plain logged" send={send}>
-      <Me>{me}</Me>
-      <Bot>{bot}</Bot>
-      <Row {...row} />
-    </Chat>
+    </ChatScreen>
   )
 }
 
@@ -370,13 +243,13 @@ export const LogMeal = () => (
 
 export function LogMealPhoto() {
   return (
-    <Chat back="02.4" tone="soft" send={false} dense>
-      <img className="photo" src={lunch} alt="A steel plate with rotis, dal and paneer curry" />
+    <ChatScreen back="02.4" tone="soft" send={false} dense>
+      <Picture src={lunch} alt="A steel plate with rotis, dal and paneer curry" />
       <Me>Lunch</Me>
       <Bot>I see roti, dal and paneer curry. How many rotis did you have?</Bot>
       <Me>Two.</Me>
       <Bot>Logged lunch in Nutrition.</Bot>
       <Row icon={Utensils} title="Lunch" sub="Estimated 600 kcal" to="02.4.1" />
-    </Chat>
+    </ChatScreen>
   )
 }

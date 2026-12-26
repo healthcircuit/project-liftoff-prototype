@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/figtree'
 import './index.css'
+import './ui.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(<App />)

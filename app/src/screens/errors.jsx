@@ -1,25 +1,6 @@
 import { CameraOff, FileExclamationPoint, WifiOff } from 'lucide-react'
+import { ErrorScreen } from '../composite-components/index.js'
 import { CalendarWrench, CloudClock, LockClock } from '../icons.jsx'
-import { Button, Notice, Screen } from '../ui.jsx'
-
-function ErrorScreen({ action, to, second, secondTo, ...notice }) {
-  return (
-    <Screen
-      footer={
-        <>
-          <Button to={to}>{action}</Button>
-          {second && (
-            <Button kind="text" to={secondTo}>
-              {second}
-            </Button>
-          )}
-        </>
-      }
-    >
-      <Notice tone="error" {...notice} />
-    </Screen>
-  )
-}
 
 export const NoInternet = () => (
   <ErrorScreen

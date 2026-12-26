@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { ChatScreen, ResendCode, Screen } from '../composite-components/index.js'
+import { Bot, Button, CodeInput, InfoList, Logo, Me, PhoneInput, TextBlock } from '../core-components/index.js'
 import { Bubble, Document, Person } from '../icons.jsx'
 import { store } from '../store.js'
-import { Button, Screen } from '../ui.jsx'
-import { Bot, Chat, Me } from './chat.jsx'
 
 export function Welcome() {
   return (
     <main className="screen glass welcome">
-      <div className="logo" aria-hidden="true" />
+      <Logo />
       <h1>Health Circuit</h1>
       <p className="tagline">Connecting the Dots in Health.</p>
       <p className="intro">Keep your records and track your health in one place.</p>
@@ -17,71 +17,42 @@ export function Welcome() {
 }
 
 export function SignIn() {
-  const savePhone = (event) => {
-    const digits = event.target.value.replace(/\D/g, '')
+  const savePhone = (value) => {
+    const digits = value.replace(/\D/g, '')
     store.phone = digits.length >= 4 ? digits.slice(-4) : '4821'
   }
   return (
     <Screen footer={<Button to="00.3">Send code</Button>}>
-      <div className="intro-block">
-        <h1>Sign up or sign in</h1>
-        <p>Enter your mobile number to get a verification code.</p>
-      </div>
-      <label className="phone">
-        <span>+91</span>
-        <input type="tel" placeholder="Mobile number" aria-label="Mobile number" maxLength={12} onChange={savePhone} />
-      </label>
+      <TextBlock
+        kind="intro-block"
+        heading="h1"
+        title="Sign up or sign in"
+        text="Enter your mobile number to get a verification code."
+      />
+      <PhoneInput onChange={savePhone} />
     </Screen>
   )
 }
 
 export function VerifyNumber() {
   const [code, setCode] = useState('482165')
-  const [wait, setWait] = useState(24)
-
-  useEffect(() => {
-    if (!wait) return
-    const timer = setTimeout(() => setWait(wait - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [wait])
 
   return (
     <Screen footer={<Button to="00.4">Verify</Button>}>
-      <div className="intro-block">
-        <h1>Verify your number</h1>
-        <p>
-          Enter the 6-digit code sent to
-          <br />
-          +91 •••••• {store.phone}
-        </p>
-      </div>
-      <div className="code">
-        {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} aria-hidden="true">
-            {code[i]}
-          </span>
-        ))}
-        <input
-          aria-label="6-digit code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
-          value={code}
-          onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
-        />
-      </div>
-      <div className="resend">
-        {wait ? (
-          <p>Resend in {wait}s</p>
-        ) : (
-          <Button kind="text" onClick={() => setWait(24)}>
-            Resend code
-          </Button>
-        )}
-        <Button kind="text" to="00.2">
-          Change number
-        </Button>
-      </div>
+      <TextBlock
+        kind="intro-block"
+        heading="h1"
+        title="Verify your number"
+        text={
+          <>
+            Enter the 6-digit code sent to
+            <br />
+            +91 •••••• {store.phone}
+          </>
+        }
+      />
+      <CodeInput value={code} onChange={setCode} />
+      <ResendCode changeTo="00.2" />
     </Screen>
   )
 }
@@ -105,17 +76,7 @@ export function Consent() {
         </>
       }
     >
-      <ul className="consent">
-        {CONSENT.map(([Icon, title, text]) => (
-          <li key={title}>
-            <Icon />
-            <div>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <InfoList items={CONSENT} />
       <Button kind="underlined">Read privacy policy</Button>
     </Screen>
   )
@@ -123,7 +84,7 @@ export function Consent() {
 
 export function ProfileSetup() {
   return (
-    <Chat
+    <ChatScreen
       title="Set up your profile"
       back={null}
       tab={null}
@@ -140,6 +101,6 @@ export function ProfileSetup() {
       <Bot>Hi Ananya. What would you like to track?</Bot>
       <Me>Sleep and water. I slept 7h 30m and drank 500 mL today.</Me>
       <Bot>Saved both. Your Home screen is ready.</Bot>
-    </Chat>
+    </ChatScreen>
   )
 }
