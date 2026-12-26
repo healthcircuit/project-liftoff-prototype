@@ -3063,3 +3063,46 @@ body:has(.welcome) {
 :is(.menu, .row-value) b {
   font-weight: inherit;
 }
+
+/* Buttons press straight into the page and come back out, staying centred. */
+.screen.glass :is(.btn:is(.primary, .danger, .outline), .send) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* Without this the text jumps sideways by up to a pixel when the animation ends. */
+  will-change: transform;
+  transition:
+    transform 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    filter 0.16s ease-out;
+}
+
+.screen.glass :is(.btn:is(.primary, .danger, .outline), .send):active {
+  transform: scale(0.95);
+  filter: brightness(0.93);
+  transition-duration: 0.06s;
+}
+
+.screen.glass .composer > .send:active {
+  transform: scale(0.88);
+}
+
+.screen.glass :is(.btn.primary, .composer > .send):active {
+  box-shadow:
+    0 0 calc(var(--u) * 0.3) rgb(60 130 255 / 55%),
+    0 0 0 transparent,
+    inset 0 0 calc(var(--u) * 2) calc(var(--u) * 0.3) rgb(0 30 120 / 50%);
+}
+
+.screen.glass .btn.danger:active {
+  box-shadow:
+    inset 0 0 calc(var(--u) * 2) calc(var(--u) * 0.3) rgb(80 0 0 / 55%),
+    inset 0 0 0 transparent,
+    0 0 calc(var(--u) * 0.3) rgb(190 40 40 / 50%),
+    0 0 0 transparent;
+}
+
+.screen.glass .btn.outline:active {
+  box-shadow:
+    inset 0 0 calc(var(--u) * 1.8) calc(var(--u) * 0.2) rgb(60 100 200 / 32%),
+    0 0 0 transparent;
+}

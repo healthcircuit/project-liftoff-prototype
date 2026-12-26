@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, ClipboardPlus, Download, Leaf, LogOut, Pill, ShieldCheck, Trash2 } from 'lucide-react'
+import { Bell, ClipboardPlus, Download, Leaf, LogOut, Pill, Settings as Gear, ShieldCheck, Trash2 } from 'lucide-react'
 import { Row, Screen, Sheet, Source, SwitchList } from '../composite-components/index.js'
 import {
   Badge,
@@ -26,18 +26,12 @@ const updateInChat = (
 export function Profile() {
   return (
     <Screen tab="Profile" footer={updateInChat}>
-      {/* The wireframes show no way into Account settings, so the profile header opens it. */}
-      <PersonCard
-        initials="AS"
-        name="Ananya Singh"
-        detail="32 years · Patna"
-        to="04.5"
-        label="Ananya Singh, account settings"
-      />
+      <PersonCard initials="AS" name="Ananya Singh" detail="32 years · Patna" />
       <Stack>
         <Row icon={Person} title="Personal details" sub="Age, height and blood group" to="04.1" />
         <Row icon={ClipboardPlus} title="Medical history & allergies" sub="1 condition · 1 allergy" to="04.2" />
         <Row icon={Pill} title="Current medications" sub="1 medication" to="04.3" />
+        <Row icon={Gear} title="Account settings" sub="Notifications, privacy and data" to="04.5" />
       </Stack>
     </Screen>
   )
