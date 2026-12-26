@@ -1227,10 +1227,6 @@ a.pick:hover {
   color: var(--blue);
 }
 
-.tile .lucide-moon {
-  color: #5a14e0;
-}
-
 .tile span {
   display: flex;
   flex-direction: column;
@@ -1266,14 +1262,6 @@ a.pick:hover {
 
 .home-rows .row-value {
   font-size: calc(var(--u) * 5.2);
-}
-
-.teal .row-icon {
-  color: #1cc3b2;
-}
-
-.coral .row-icon {
-  color: #ef5a48;
 }
 
 .review {

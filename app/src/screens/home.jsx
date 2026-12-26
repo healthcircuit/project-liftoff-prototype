@@ -33,7 +33,6 @@ export function Home({ notifications }) {
           value="1,240 kcal"
           to="02.4"
           chevron={false}
-          className="teal"
         />
         <Row
           icon={Scale}
@@ -42,7 +41,6 @@ export function Home({ notifications }) {
           value="68.4 kg"
           to="02.5"
           chevron={false}
-          className="coral"
         />
         <Row
           icon={Document}
