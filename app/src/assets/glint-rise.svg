@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="50" gradientTransform="rotate(-45) scale(1 .44)">
+    <stop stop-color="#fff" />
+    <stop offset=".28" stop-color="#fff" stop-opacity=".92" />
+    <stop offset=".52" stop-color="#fff" stop-opacity=".5" />
+    <stop offset=".76" stop-color="#fff" stop-opacity=".15" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+  <path fill="url(#g)" d="M-50-50H50V50H-50z" />
+</svg>

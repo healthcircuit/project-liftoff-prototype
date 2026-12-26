@@ -14,7 +14,6 @@ const SCREENS = {
   '00.3': [onboarding.VerifyNumber],
   '00.4': [onboarding.Consent],
   '00.5': [onboarding.ProfileSetup],
-  '00.6': [onboarding.FirstHome],
 
   '01': [Home],
   '01.1': [Home],

@@ -31,7 +31,7 @@ function Tabs({ current }) {
       {TABS.map(([label, Icon, to]) => (
         <a key={label} href={href(to)} aria-current={label === current ? 'page' : undefined}>
           <Icon />
-          {label}
+          <span>{label}</span>
         </a>
       ))}
     </nav>
@@ -42,7 +42,7 @@ function Tabs({ current }) {
 export function Screen({ tab, notifications = false, back, title, action, footer, overlay, dense, children }) {
   const [showNotifications, setShowNotifications] = useState(notifications)
   return (
-    <main className={dense ? 'screen dense' : 'screen'}>
+    <main className={`screen glass${dense ? ' dense' : ''}`}>
       <div className="page" inert={Boolean(overlay) || showNotifications}>
         <Header onBell={tab && (() => setShowNotifications(true))} />
         <div className="body">
@@ -128,7 +128,7 @@ export function Row({ icon: Icon, title, sub, note, badge, value, unit, to, link
       </span>
       {value && (
         <span className="row-value">
-          {value}
+          <b>{value}</b>
           {unit && <small>{unit}</small>}
         </span>
       )}
@@ -216,7 +216,7 @@ export function Menu({ items, onSelect }) {
           <a href={href(to)} className={danger ? 'danger' : undefined} onClick={onSelect}>
             <Icon />
             <span>
-              {label}
+              <b>{label}</b>
               {sub && <small>{sub}</small>}
             </span>
             {chevron && <ChevronRight className="chevron" />}

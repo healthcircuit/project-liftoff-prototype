@@ -70,7 +70,7 @@
   padding: calc(var(--u) * 1.5) calc(var(--u) * 4) 0;
   display: flex;
   align-items: center;
-  gap: calc(var(--u) * 1.3);
+  gap: calc(var(--u) * 2.6);
   border-bottom: 1px solid #d5d6e6;
   font-size: calc(var(--u) * 6.4);
   font-weight: 700;
@@ -1255,26 +1255,6 @@ a.pick:hover {
   line-height: 1.2;
 }
 
-.tiles.first {
-  margin-bottom: calc(var(--u) * 4.2);
-}
-
-.first .tile {
-  min-height: calc(var(--u) * 21.6);
-  align-items: center;
-}
-
-.first .tile > svg {
-  width: calc(var(--u) * 10.4);
-  height: calc(var(--u) * 10.4);
-  margin: 0;
-  color: var(--blue);
-}
-
-.first .tile strong {
-  font-size: calc(var(--u) * 6.4);
-}
-
 .home-rows {
   margin-top: calc(var(--u) * 2.4);
 }
@@ -1789,8 +1769,7 @@ a.pick:hover {
 }
 
 .messages:not(.plain, .soft) .chevron,
-.other .chevron,
-.first ~ .row .chevron {
+.other .chevron {
   color: var(--blue);
 }
 
@@ -2118,12 +2097,12 @@ a.pick:hover {
   }
 }
 
-/* Sign in has a white page. */
-body:has(.phone) {
+/* Glass screens have a white page, except Welcome. */
+body:has(.glass:not(.welcome), .viewer) {
   background: #fff;
 }
 
-/* Welcome: a white card in a pale glass frame, on a soft gradient page. */
+/* Welcome has a soft gradient page. */
 body:has(.welcome) {
   background:
     radial-gradient(38% 42% at 0% 26%, #c8ecfe, transparent),
@@ -2136,13 +2115,12 @@ body:has(.welcome) {
   background-attachment: fixed;
 }
 
-.screen.welcome {
+/* Glass screens: a white card in a pale glass frame. */
+.screen.glass {
   --rim: calc(var(--u) * 1.75);
   --round: calc(var(--u) * 11.6);
   isolation: isolate;
-  align-items: center;
-  height: calc(var(--w) * 1.36);
-  padding: calc(var(--u) * 1.1) calc(var(--u) * 5.7) calc(var(--u) * 11.1);
+  padding: var(--rim);
   border: 0;
   border-radius: var(--round);
   background: linear-gradient(
@@ -2158,10 +2136,9 @@ body:has(.welcome) {
     inset 0 0 calc(var(--u) * 0.25) calc(var(--u) * 0.45) #fff,
     0 0 calc(var(--u) * 0.3) rgb(110 130 190 / 40%),
     0 calc(var(--u) * 1.5) calc(var(--u) * 6) rgb(90 110 170 / 16%);
-  text-align: center;
 }
 
-.welcome::before {
+.glass::before {
   content: '';
   position: absolute;
   inset: var(--rim);
@@ -2170,11 +2147,18 @@ body:has(.welcome) {
   background: #fff;
 }
 
-/* On phones the card floats inside the display. */
+.screen.welcome {
+  align-items: center;
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 5.7) calc(var(--u) * 11.1);
+  text-align: center;
+}
+
+/* On phones the screen fills the display. */
 @media (max-width: 480px) and (orientation: portrait) {
-  .screen.welcome {
-    --w: 88vw;
-    height: calc(100dvh - 14vw);
+  .screen.glass {
+    --rim: 0px;
+    --round: 0px;
+    box-shadow: none;
   }
 }
 
@@ -2211,7 +2195,871 @@ body:has(.welcome) {
   text-wrap: balance;
 }
 
-.screen.welcome .btn.primary {
+/* The glossy button is only on glass screens. */
+.screen.glass .btn.primary {
+  position: relative;
+  isolation: isolate;
+  border: calc(var(--u) * 0.5) solid #f4faff;
+  border-radius: calc(var(--u) * 7.6);
+  background:
+    radial-gradient(calc(var(--u) * 46) calc(var(--u) * 8) at 24% 0, #38b6ff, transparent),
+    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 7.5) at 96% 4%, #a48eff, transparent),
+    radial-gradient(calc(var(--u) * 38) calc(var(--u) * 5.5) at 94% 100%, #3fdcff, transparent),
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 14) at 0 40%, #74c4ff, transparent),
+    radial-gradient(calc(var(--u) * 16) calc(var(--u) * 6) at 4% 90%, #6c94ff, transparent),
+    linear-gradient(#1f82ff, #005eff 58%, #0a6cff);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.4) rgb(60 130 255 / 55%),
+    0 calc(var(--u) * 2.2) calc(var(--u) * 2.6) calc(var(--u) * -1.2) rgb(56 130 255 / 52%);
+  min-height: calc(var(--u) * 13.4);
+  padding: 0 0 calc(var(--u) * 0.9);
+  font-size: calc(var(--u) * 6.15);
+  font-weight: 500;
+}
+
+.glass .btn.primary::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 0.75);
+  z-index: -1;
+  border-radius: calc(var(--u) * 6.4);
+  background:
+    url('./assets/glint-rise.svg') left calc(var(--u) * -9) top calc(var(--u) * -13.4) / calc(var(--u) * 27) calc(var(--u) * 27) no-repeat,
+    radial-gradient(
+        circle at calc(var(--u) * 27) calc(var(--u) * 32.2),
+        transparent calc(var(--u) * 32.2),
+        rgb(255 255 255 / 20%) calc(var(--u) * 32.5),
+        rgb(255 255 255 / 26%) calc(var(--u) * 38)
+      )
+      0 0 / calc(var(--u) * 27) 100% no-repeat;
+  box-shadow:
+    inset 0 calc(var(--u) * 0.22) calc(var(--u) * 0.35) rgb(255 255 255 / 60%),
+    inset 0 calc(var(--u) * -0.22) calc(var(--u) * 0.35) rgb(150 225 255 / 70%),
+    inset 0 0 calc(var(--u) * 0.5) rgb(255 255 255 / 45%);
+}
+
+.screen.glass .btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Clear glass sunk into the card: shaded under the top edge, with light caught along the bottom. */
+.glass :is(.phone, .search) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #a9bff2;
+  border-radius: calc(var(--u) * 7);
+  background:
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 6) at 78% 100%, #e0f8ff, transparent),
+    radial-gradient(calc(var(--u) * 30) calc(var(--u) * 6) at 12% 100%, #f1ebff, transparent),
+    linear-gradient(#edf3ff, #f7faff 45%, #fff);
+  background-origin: border-box;
+  box-shadow:
+    inset 0 calc(var(--u) * 0.9) calc(var(--u) * 1.8) rgb(60 92 200 / 20%),
+    inset calc(var(--u) * 0.5) 0 calc(var(--u) * 1.2) rgb(60 92 200 / 8%),
+    inset calc(var(--u) * -0.5) 0 calc(var(--u) * 1.2) rgb(60 92 200 / 8%),
+    0 calc(var(--u) * 0.4) calc(var(--u) * 0.2) #fff,
+    0 calc(var(--u) * 0.6) calc(var(--u) * 0.9) rgb(110 140 220 / 24%);
+}
+
+.glass :is(.phone, .search)::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 1.1) calc(var(--u) * 0.8) calc(var(--u) * 0.6);
+  z-index: -1;
+  border-radius: calc(var(--u) * 6);
+  background:
+    url('./assets/glint-rise.svg') right calc(var(--u) * -9) bottom calc(var(--u) * -13.4) / calc(var(--u) * 27) calc(var(--u) * 27) no-repeat,
+    radial-gradient(
+        circle at calc(var(--u) * 13) calc(var(--u) * -19.4),
+        transparent calc(var(--u) * 32.2),
+        rgb(255 255 255 / 45%) calc(var(--u) * 32.5),
+        rgb(255 255 255 / 65%) calc(var(--u) * 38)
+      )
+      100% 0 / calc(var(--u) * 40) 100% no-repeat,
+    linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 55%));
+  box-shadow:
+    inset 0 calc(var(--u) * -0.3) calc(var(--u) * 0.4) #fff,
+    inset 0 calc(var(--u) * 0.25) calc(var(--u) * 0.6) rgb(60 90 200 / 8%);
+}
+
+.glass :is(.phone, .search) {
+  height: calc(var(--u) * 12.6);
+}
+
+.glass .code span {
+  height: calc(var(--u) * 13);
+}
+
+/* The same sunken glass, for each digit, consent icon and the message box. */
+.glass .code span,
+.glass .consent svg,
+.glass .composer {
+  border: 1px solid #a9bff2;
+  border-radius: calc(var(--u) * 4);
+  background:
+    radial-gradient(calc(var(--u) * 5) calc(var(--u) * 4) at 82% 100%, #fff 20%, transparent),
+    radial-gradient(calc(var(--u) * 12) calc(var(--u) * 5) at 75% 100%, #e0f8ff, transparent),
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 5) at 8% 100%, #f1ebff, transparent),
+    linear-gradient(#edf3ff, #f7faff 45%, #fff);
+  box-shadow:
+    inset 0 calc(var(--u) * 0.9) calc(var(--u) * 1.8) rgb(60 92 200 / 20%),
+    inset calc(var(--u) * 0.4) 0 calc(var(--u) * 1) rgb(60 92 200 / 8%),
+    inset calc(var(--u) * -0.4) 0 calc(var(--u) * 1) rgb(60 92 200 / 8%),
+    inset 0 calc(var(--u) * -0.3) calc(var(--u) * 0.4) #fff,
+    0 calc(var(--u) * 0.6) calc(var(--u) * 0.9) rgb(110 140 220 / 24%);
+}
+
+.glass .code:focus-within span {
+  border-color: var(--blue);
+}
+
+/* Slightly shorter rows make room for the taller button. */
+.glass .consent li {
+  min-height: calc(var(--u) * 21);
+  gap: calc(var(--u) * 2.8);
+}
+
+.glass .consent li + li {
+  border-top-color: #d5e0fb;
+}
+
+.glass .consent svg {
+  width: calc(var(--u) * 13.6);
+  height: calc(var(--u) * 13.6);
+  padding: calc(var(--u) * 2.6);
+  stroke-width: 1.7;
+}
+
+/* Glass chat: tighter spacing makes room for the taller button. */
+.glass .messages {
+  gap: calc(var(--u) * 1.8);
+}
+
+.glass .btn + .composer {
+  margin-top: calc(var(--u) * 3);
+}
+
+.glass .composer {
+  height: calc(var(--u) * 12.6);
+  padding: 0 calc(var(--u) * 0.9) 0 calc(var(--u) * 3.6);
+  border-radius: calc(var(--u) * 6.5);
+}
+
+.glass .composer input {
+  font-size: max(16px, calc(var(--u) * 4.8));
+}
+
+/* The glossy button, as a circle. */
+.glass .composer > .send {
+  position: relative;
+  isolation: isolate;
+  width: calc(var(--u) * 10.8);
+  height: calc(var(--u) * 10.8);
+  border: calc(var(--u) * 0.4) solid #f4faff;
+  background:
+    radial-gradient(calc(var(--u) * 7) calc(var(--u) * 4) at 28% 0, #38b6ff, transparent),
+    radial-gradient(calc(var(--u) * 5) calc(var(--u) * 4.5) at 100% 10%, #a48eff, transparent),
+    radial-gradient(calc(var(--u) * 7) calc(var(--u) * 3.6) at 80% 100%, #3fdcff, transparent),
+    linear-gradient(#1f82ff, #005eff 58%, #0a6cff);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.4) rgb(60 130 255 / 55%),
+    0 calc(var(--u) * 1.2) calc(var(--u) * 1.6) calc(var(--u) * -0.7) rgb(56 130 255 / 52%);
+}
+
+.glass .send::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 0.5);
+  z-index: -1;
+  border-radius: 50%;
+  background:
+    url('./assets/glint-rise.svg') left calc(var(--u) * -4.4) top calc(var(--u) * -4.4) / calc(var(--u) * 11) calc(var(--u) * 11) no-repeat,
+    radial-gradient(circle at 80% 105%, transparent calc(var(--u) * 7.4), rgb(255 255 255 / 22%) calc(var(--u) * 7.6));
+  box-shadow:
+    inset 0 calc(var(--u) * 0.2) calc(var(--u) * 0.3) rgb(255 255 255 / 60%),
+    inset 0 calc(var(--u) * -0.2) calc(var(--u) * 0.3) rgb(150 225 255 / 70%),
+    inset 0 0 calc(var(--u) * 0.4) rgb(255 255 255 / 45%);
+}
+
+.glass .composer > .send:hover {
+  filter: brightness(1.08);
+}
+
+.glass :is(.bubble, .help) {
+  --tint: linear-gradient(155deg, #f0e8ff, #dccdff);
+  --light: #f8dcff;
+  --deep: rgb(120 84 240 / 30%);
+  position: relative;
+  isolation: isolate;
+  border: calc(var(--u) * 0.4) solid #fff;
+  border-radius: calc(var(--u) * 5);
+  background:
+    radial-gradient(calc(var(--u) * 22) calc(var(--u) * 5) at 90% 100%, var(--light), transparent),
+    var(--tint);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.35) rgb(120 100 230 / 55%),
+    0 calc(var(--u) * 1.6) calc(var(--u) * 2.4) calc(var(--u) * -1) rgb(110 100 220 / 42%);
+  font-weight: 500;
+}
+
+/* The bubble's inner pane: a glint, a curved reflection and a lit edge. */
+.glass :is(.bubble, .help)::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 0.45);
+  z-index: -1;
+  border-radius: calc(var(--u) * 4.2);
+  background:
+    url('./assets/glint-rise.svg') left calc(var(--u) * -7) top calc(var(--u) * -8) / calc(var(--u) * 18) calc(var(--u) * 18) no-repeat,
+    radial-gradient(
+        circle at calc(var(--u) * 22) calc(var(--u) * 26),
+        transparent calc(var(--u) * 26),
+        rgb(255 255 255 / 38%) calc(var(--u) * 26.3),
+        rgb(255 255 255 / 55%) calc(var(--u) * 32)
+      )
+      0 0 / calc(var(--u) * 22) 100% no-repeat,
+    linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 6%) 50%, transparent);
+  box-shadow:
+    inset 0 calc(var(--u) * 0.2) calc(var(--u) * 0.35) #fff,
+    inset 0 calc(var(--u) * -0.2) calc(var(--u) * 0.35) rgb(255 255 255 / 90%),
+    inset 0 0 calc(var(--u) * 0.8) rgb(255 255 255 / 70%),
+    0 0 calc(var(--u) * 0.35) var(--deep);
+}
+
+.glass .bubble.me {
+  --tint: linear-gradient(155deg, #dff4ff, #b4deff);
+  --light: #c2fcff;
+  --deep: rgb(30 130 240 / 30%);
+}
+
+/* Info cards and the bell: mostly white, with a lit rim and a faint tint along the bottom. */
+.screen.glass :is(.card, .tile, .row, .pick, .stats, .settings, .switches, :where(.history) .menu, .brand button) {
+  border: 1px solid #d3dffa;
+  border-radius: calc(var(--u) * 3.2);
+  background:
+    radial-gradient(calc(var(--u) * 26) calc(var(--u) * 5) at 92% 100%, #f0fcff, transparent),
+    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 5) at 6% 100%, #f9f6ff, transparent),
+    #fff;
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.4) #fff,
+    0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(80 130 255 / 16%);
+}
+
+.screen.glass :is(a.tile, a.row, a.pick, .brand button):hover {
+  border-color: #a9bff2;
+}
+
+.screen.glass .row:is(.fresh, .banner) {
+  border-color: #b5d6fb;
+  background: linear-gradient(#f3f9ff, #e8f3ff);
+}
+
+.screen.glass .row.fresh {
+  border-color: #6fa8f8;
+}
+
+.screen.glass .row.warn {
+  border-color: #f9d3c6;
+  background: linear-gradient(#fff9f6, #fff1ea);
+}
+
+/* Glass lettering in the header and on pages with tabs: the text keeps its color, with a white shine on each line. */
+.glass .brand span,
+.glass:has(.tabs, .error)
+  :is(
+    .title h1,
+    .section,
+    .facts :is(dt, dd),
+    .xray :is(h2, small, p),
+    .notice :is(h2, p),
+    .help :is(h2, p),
+    .person :is(h1, p),
+    .caption,
+    .hero :is(strong, p),
+    .stats :is(dt, dd),
+    .panel h2,
+    .added :is(h2, p),
+    .range :is(h2, strong, p),
+    .active-consent p,
+    .withdraw :is(h2, p),
+    .history h2,
+    .today h1,
+    .today span,
+    .tile :is(b, strong, small),
+    .row-title,
+    .row-sub,
+    .row-value b,
+    .review,
+    .pick span,
+    .popover h2,
+    .menu b,
+    .tabs span
+  ) {
+  --shine: 0.65;
+  background:
+    linear-gradient(
+        176deg,
+        rgb(255 255 255 / calc(var(--shine) * 50%)) 22%,
+        rgb(255 255 255 / calc(var(--shine) * 23%)) 49%,
+        transparent 51%,
+        transparent 66%,
+        rgb(255 255 255 / calc(var(--shine) * 15%)) 86%
+      )
+      0 0 / 100% 1lh,
+    linear-gradient(currentColor, currentColor);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Small text gets less shine, so it stays readable. */
+.glass:has(.tabs, .error) :is(.today span, .facts dt, .details dd, .xray :is(small, p), .notice p, .help p, .person p, .caption, .hero p, .stats dd, .added p, .range p, .active-consent p, .withdraw p, .tile small, .row-sub, .review, .tabs span) {
+  --shine: 0.2;
+}
+
+/* Badges sit inside shining text but keep their own color. */
+.glass .badge {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Glass header: a bright pane with a glint, faint tints and a lit lower edge. */
+.glass .brand {
+  border-bottom-color: #d3dffa;
+  border-radius: calc(var(--round) - var(--rim)) calc(var(--round) - var(--rim)) 0 0;
+  background:
+    linear-gradient(115deg, transparent 52%, rgb(255 255 255 / 85%) 52.5% 60%, transparent 60.5%),
+    radial-gradient(calc(var(--u) * 40) calc(var(--u) * 14) at 100% 0, #effbff, transparent),
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 14) at 0 100%, #f8f5ff, transparent),
+    linear-gradient(#fff, #fafcff);
+  box-shadow:
+    inset 0 calc(var(--u) * -0.4) calc(var(--u) * 0.3) #fff,
+    0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(80 130 255 / 10%);
+}
+
+/* The bell */
+.screen.glass .brand button {
+  width: calc(var(--u) * 11.6);
+  height: calc(var(--u) * 11.6);
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Keeps the pop-up's arrow under the bell. */
+.glass .popover::before {
+  right: calc(var(--u) * 5.2);
+}
+
+/* Glass tab bar: no fill, only lit edges */
+.glass .tabs {
+  height: calc(var(--u) * 17);
+  margin: 0;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4) calc(var(--u) * 1.8);
+  gap: calc(var(--u) * 1.4);
+  border-top-color: #d3dffa;
+  border-radius: 0 0 calc(var(--round) - var(--rim)) calc(var(--round) - var(--rim));
+  box-shadow:
+    inset 0 calc(var(--u) * 0.5) calc(var(--u) * 0.2) #fff,
+    inset 0 calc(var(--u) * 1.2) calc(var(--u) * 1.4) calc(var(--u) * -0.7) rgb(80 130 255 / 16%),
+    inset 0 calc(var(--u) * -0.8) calc(var(--u) * 1.4) calc(var(--u) * -0.6) rgb(150 120 255 / 14%),
+    0 calc(var(--u) * -0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(80 130 255 / 12%);
+}
+
+/* Pop-ups stay inside the glass frame. */
+.glass .overlay {
+  inset: var(--rim);
+  border-radius: calc(var(--round) - var(--rim));
+}
+
+.glass .below-bar {
+  top: calc(calc(var(--u) * 17.6) + var(--rim));
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Glass notifications: tints stay along the bottom, so the arrow matches the top edge. */
+.glass .popover {
+  padding: calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 5);
+  background:
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 14) at 100% 100%, #effbff, transparent),
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 14) at 0 100%, #f8f5ff, transparent),
+    #fff;
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.4) #fff,
+    0 0 calc(var(--u) * 0.3) rgb(110 140 240 / 45%),
+    0 calc(var(--u) * 1.4) calc(var(--u) * 4) rgb(50 80 190 / 22%);
+}
+
+.glass .below-bar .scrim {
+  background: rgb(40 55 120 / 20%);
+}
+
+.glass .popover .menu a {
+  min-height: calc(var(--u) * 15.4);
+}
+
+.glass .popover .menu li + li a {
+  border-top-color: #d5e0fb;
+}
+
+.glass .popover .menu li:first-child a {
+  border: 1px solid #b5d6fb;
+  border-radius: calc(var(--u) * 3.2);
+  background: linear-gradient(#f3f9ff, #e8f3ff);
+}
+
+.glass .popover .menu li:nth-child(2) a {
+  border-top: 0;
+}
+
+.glass .popover .menu small {
+  margin-top: calc(var(--u) * 0.4);
+}
+
+/* Glass sheet */
+.glass .sheet {
+  border-radius: calc(var(--u) * 7) calc(var(--u) * 7) 0 0;
+  background:
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 14) at 100% 0, #effbff, transparent),
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 14) at 0 0, #f8f5ff, transparent),
+    #fff;
+  box-shadow:
+    inset 0 calc(var(--u) * 0.5) calc(var(--u) * 0.2) #fff,
+    0 calc(var(--u) * -0.8) calc(var(--u) * 2.4) rgb(80 130 255 / 16%);
+}
+
+.glass .sheet .menu li + li a {
+  border-top-color: #d5e0fb;
+}
+
+/* Search matches the phone number field. */
+.glass .search {
+  margin-bottom: calc(var(--u) * 5);
+  padding: 0 calc(var(--u) * 4);
+}
+
+.screen.glass .search input {
+  font-size: max(16px, calc(var(--u) * 5));
+}
+
+.screen.glass .search input::placeholder {
+  color: #757087;
+}
+
+/* Rows on Health, Medical records and Profile share one size. */
+.screen.glass :is(.hub, .search + .stack, .person + .stack) .row {
+  min-height: calc(var(--u) * 16);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 3) calc(var(--u) * 0.8) calc(var(--u) * 3.8);
+  gap: calc(var(--u) * 2);
+}
+
+/* Four records still fit above the button. */
+.screen.glass .search + .stack:has(> :nth-child(4)) {
+  gap: calc(var(--u) * 1.6);
+}
+
+.screen.glass .search + .stack:has(> :nth-child(4)) .row {
+  min-height: calc(var(--u) * 13.6);
+}
+
+/* Leaves room for the title beside the link. */
+.screen.glass .search + .stack .row.banner {
+  gap: calc(var(--u) * 1.6);
+}
+
+/* Space between the main button and the tab bar. */
+.glass .footer:has(+ .tabs) {
+  margin-bottom: calc(var(--u) * 1.8);
+}
+
+/* Cards that hold a list: one pane, with soft lines between the rows. */
+.screen.glass .card:is(.facts, .details, .lines) {
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 3.8);
+}
+
+.glass .card .facts > div,
+.glass .card.facts > div {
+  min-height: calc(var(--u) * 12.4);
+  border-color: #d5e0fb;
+}
+
+.screen.glass :is(.card, .lines) .row {
+  min-height: calc(var(--u) * 14.4);
+  border: 0;
+  border-top: 1px solid #d5e0fb;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* X-ray: text lines up with the card below. */
+.screen.glass .xray {
+  padding: calc(var(--u) * 1.4);
+}
+
+.glass .xray span {
+  height: calc(var(--u) * 34.6);
+  border-radius: calc(var(--u) * 2.2);
+}
+
+.glass .xray h2 {
+  margin: calc(var(--u) * 1.2) calc(var(--u) * 2.4) 0;
+}
+
+.glass .xray :is(small, p) {
+  margin: calc(var(--u) * 1.4) calc(var(--u) * 2.4);
+}
+
+.glass .xray + .section {
+  margin-top: calc(var(--u) * 3);
+}
+
+.screen.glass .xray ~ .details .facts > div {
+  min-height: calc(var(--u) * 10.6);
+}
+
+.screen.glass .xray ~ .details .row {
   min-height: calc(var(--u) * 12.6);
-  font-size: calc(var(--u) * 6.4);
+}
+
+/* Chat: the welcome panel uses the bubbles' glass, minus the curve, which only suits small shapes. */
+.glass .help {
+  width: 100%;
+}
+
+.glass .help::before {
+  background:
+    url('./assets/glint-rise.svg') left calc(var(--u) * -7) top calc(var(--u) * -8) / calc(var(--u) * 18) calc(var(--u) * 18) no-repeat,
+    linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 6%) 50%, transparent);
+}
+
+.glass .messages .row.narrow {
+  width: 82%;
+}
+
+.screen.glass .messages .row {
+  padding-inline: calc(var(--u) * 3.8) calc(var(--u) * 3);
+  gap: calc(var(--u) * 2.4);
+}
+
+/* Profile: the initials sit in a glass disc, tinted like the user's own bubbles. */
+.glass .person > span {
+  border: calc(var(--u) * 0.4) solid #fff;
+  background:
+    linear-gradient(rgb(255 255 255 / 60%), rgb(255 255 255 / 6%) 50%, transparent),
+    radial-gradient(calc(var(--u) * 12) calc(var(--u) * 6) at 80% 100%, #c2fcff, transparent),
+    linear-gradient(155deg, #dff4ff, #b4deff);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.35) rgb(60 130 240 / 50%),
+    0 calc(var(--u) * 1.2) calc(var(--u) * 2) calc(var(--u) * -0.9) rgb(60 130 240 / 35%);
+}
+
+/* Fits the longest title on one line. */
+.glass .person + .stack .row-title {
+  font-size: calc(var(--u) * 4.6);
+}
+
+/* The phone number page's button keeps its width and has the proportions of the one on Welcome. */
+.screen.glass:has(.phone) .btn.primary {
+  min-height: calc(var(--u) * 13.8);
+  font-size: calc(var(--u) * 6.3);
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .screen.glass:has(.phone) .btn.primary {
+    min-height: calc(var(--u) * 14.3);
+    font-size: calc(var(--u) * 6.6);
+  }
+}
+
+.screen.glass .lines .row:first-child {
+  border-top: 0;
+}
+
+.glass .facts > div,
+.glass .stats > div {
+  border-color: #d5e0fb;
+}
+
+/* Seven details fit on Personal details. */
+.glass .card.personal > div {
+  min-height: calc(var(--u) * 10.4);
+}
+
+/* Latest readings and results */
+.screen.glass .caption + .stack:not(.slim) .row {
+  padding-inline: calc(var(--u) * 3.8) calc(var(--u) * 3);
+  gap: calc(var(--u) * 2);
+}
+
+/* The longest page title stays on one line. */
+.glass .title:has(+ .section.muted) h1 {
+  font-size: calc(var(--u) * 6.3);
+}
+
+/* Lists on Account settings, Notifications and Chat history become one card each. */
+.glass :is(.settings, .switches) {
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 2.8);
+}
+
+.glass .history {
+  margin-bottom: calc(var(--u) * 2.4);
+}
+
+.glass .history h2 {
+  margin-bottom: calc(var(--u) * 1.6);
+}
+
+.glass .history .menu {
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 2.8);
+}
+
+.glass :is(.settings, .history) li,
+.glass .switches label {
+  border-bottom-color: #d5e0fb;
+}
+
+.glass :is(.settings, .history) li:last-child {
+  border-bottom: 0;
+}
+
+.glass .switches input {
+  box-shadow:
+    inset 0 calc(var(--u) * 0.4) calc(var(--u) * 0.8) rgb(40 60 140 / 28%),
+    0 calc(var(--u) * 0.2) calc(var(--u) * 0.3) #fff;
+}
+
+/* Days of the week */
+.glass .days li {
+  border-color: #d3dffa;
+  background: linear-gradient(#fff 40%, #f3f8ff);
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.2) calc(var(--u) * -0.7) rgb(80 130 255 / 22%);
+}
+
+.glass .days [aria-current] {
+  border-color: #f4faff;
+  background:
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 4) at 25% 0, #4db4ff, transparent),
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 4) at 85% 100%, #3fc4ff, transparent),
+    linear-gradient(#1f82ff, #005eff 58%, #0a6cff);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.4) rgb(60 130 255 / 55%),
+    0 calc(var(--u) * 0.9) calc(var(--u) * 1.4) calc(var(--u) * -0.6) rgb(56 130 255 / 50%);
+}
+
+/* One soft shine over the big numbers, with room for letters such as g that hang below the line. */
+.screen.glass .hero strong {
+  --shine: 0.45;
+  padding-bottom: 0.12em;
+  background-size: 100% 100%, auto;
+}
+
+.glass .hero p {
+  line-height: 1.3;
+}
+
+.glass .hero + .stats {
+  margin-top: calc(var(--u) * 1);
+}
+
+/* Bars */
+.glass .bars span {
+  background: linear-gradient(#66c2ff, #0a8bff 55%);
+  box-shadow: inset 0 0 calc(var(--u) * 0.6) rgb(255 255 255 / 55%);
+}
+
+.glass .bars div:last-child span {
+  background: linear-gradient(#4a86ff, #0038ff 55%);
+}
+
+/* The disc behind large icons */
+.glass .disc {
+  border: calc(var(--u) * 0.5) solid #fff;
+  background:
+    linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 10%) 50%, transparent),
+    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 12) at 80% 100%, #d8fbff, transparent),
+    linear-gradient(155deg, #edf6ff, #d6e9ff);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.4) rgb(70 130 240 / 40%),
+    0 calc(var(--u) * 1.6) calc(var(--u) * 2.8) calc(var(--u) * -1.2) rgb(70 130 240 / 28%);
+}
+
+.glass .roomy:not(.red) .disc {
+  width: calc(var(--u) * 31);
+}
+
+.glass .roomy:not(.red) .disc svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.glass .red .disc {
+  width: calc(var(--u) * 26);
+  background:
+    linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 10%) 50%, transparent),
+    linear-gradient(155deg, #fff3ee, #fcdccf);
+  background-origin: border-box;
+  box-shadow:
+    0 0 calc(var(--u) * 0.4) rgb(240 100 70 / 40%),
+    0 calc(var(--u) * 1.6) calc(var(--u) * 2.8) calc(var(--u) * -1.2) rgb(240 100 70 / 28%);
+}
+
+.glass .red .disc svg {
+  width: calc(var(--u) * 17);
+  height: calc(var(--u) * 17);
+}
+
+.glass .error h2 {
+  font-size: calc(var(--u) * 7.8);
+}
+
+/* The red and outlined buttons share the main button's shape. */
+.screen.glass .btn.danger {
+  min-height: calc(var(--u) * 13.4);
+  border: calc(var(--u) * 0.5) solid #fff6f4;
+  border-radius: calc(var(--u) * 7.6);
+  background:
+    radial-gradient(calc(var(--u) * 46) calc(var(--u) * 8) at 24% 0, #ef5a4c, transparent),
+    radial-gradient(calc(var(--u) * 38) calc(var(--u) * 5.5) at 94% 100%, #e8584a, transparent),
+    linear-gradient(#cf2420, #a80a0a 58%, #b81412);
+  background-origin: border-box;
+  box-shadow:
+    inset 0 calc(var(--u) * 0.5) calc(var(--u) * 0.5) rgb(255 255 255 / 45%),
+    inset 0 calc(var(--u) * -0.4) calc(var(--u) * 0.5) rgb(255 190 180 / 45%),
+    0 0 calc(var(--u) * 0.4) rgb(190 40 40 / 50%),
+    0 calc(var(--u) * 2.2) calc(var(--u) * 2.6) calc(var(--u) * -1.2) rgb(190 40 40 / 42%);
+  font-size: calc(var(--u) * 5.8);
+  font-weight: 500;
+}
+
+.screen.glass .btn.danger:hover {
+  filter: brightness(1.08);
+}
+
+.screen.glass .btn.outline {
+  min-height: calc(var(--u) * 12.6);
+  border: 1px solid #a9bff2;
+  border-radius: calc(var(--u) * 7.6);
+  background: linear-gradient(#fff 45%, #f0f6ff);
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.4) #fff,
+    0 calc(var(--u) * 1) calc(var(--u) * 1.8) calc(var(--u) * -0.9) rgb(80 130 255 / 28%);
+}
+
+/* Chats opened from a tracker: replies get bubbles like the other chats. */
+.glass .plain .bot {
+  padding: calc(var(--u) * 2.3) calc(var(--u) * 3.8);
+}
+
+.screen.glass .logged .row {
+  padding-inline: calc(var(--u) * 2.4);
+  gap: calc(var(--u) * 2);
+}
+
+.screen.glass .logged .row-icon {
+  width: calc(var(--u) * 14);
+}
+
+/* Dense pages: the frame, tab bar and button are taller, so a few parts give some height back. */
+.screen.glass.dense .btn.primary {
+  min-height: calc(var(--u) * 11.4);
+  padding-bottom: calc(var(--u) * 0.6);
+  font-size: calc(var(--u) * 5.6);
+}
+
+.glass.dense .footer:has(+ .tabs) {
+  margin-bottom: calc(var(--u) * 1);
+}
+
+.glass .days {
+  margin: calc(var(--u) * 0.6) calc(var(--u) * -0.2) calc(var(--u) * 1.6);
+}
+
+.glass .days li {
+  height: calc(var(--u) * 13.4);
+  gap: calc(var(--u) * 0.6);
+}
+
+.glass.dense .hero:not(.small, .meal, .compact) strong {
+  font-size: calc(var(--u) * 13);
+}
+
+.glass.dense .hero:not(.compact) svg {
+  width: calc(var(--u) * 21);
+  height: calc(var(--u) * 21);
+  margin: calc(var(--u) * 1.8) 0 calc(var(--u) * 1.2);
+}
+
+.glass.dense .hero:has(svg) {
+  padding-bottom: calc(var(--u) * 3);
+}
+
+.glass.dense .added {
+  margin-bottom: calc(var(--u) * 1.6);
+}
+
+.screen.glass.dense .lead ~ .row {
+  min-height: calc(var(--u) * 12.8);
+}
+
+.glass.dense .messages {
+  gap: calc(var(--u) * 1.1);
+}
+
+.glass.dense .photo {
+  width: calc(var(--u) * 42);
+}
+
+.glass.dense .composer {
+  height: calc(var(--u) * 10.8);
+}
+
+.glass.dense .composer > .send {
+  width: calc(var(--u) * 9);
+  height: calc(var(--u) * 9);
+}
+
+/* Pages with a chart get room to breathe and scroll when the screen is short. */
+.glass.dense:has(.panel) .body {
+  padding-bottom: calc(var(--u) * 3);
+}
+
+.glass.dense .title + .hero:has(~ .panel) {
+  margin-top: calc(var(--u) * 0.6);
+  padding-bottom: calc(var(--u) * 4);
+}
+
+.glass .hero:has(~ .panel) p {
+  margin-top: calc(var(--u) * 1.2);
+  line-height: 1.3;
+}
+
+.glass .panel {
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 3.2) calc(var(--u) * 1.8);
+}
+
+.glass .panel > div:first-child {
+  margin-bottom: calc(var(--u) * 2);
+}
+
+.glass .panel + .section {
+  margin: calc(var(--u) * 4) calc(var(--u) * 0.6) calc(var(--u) * 1);
+}
+
+.glass.dense .panel ~ .recent > div {
+  min-height: calc(var(--u) * 7.6);
+}
+
+.menu b {
+  display: block;
+}
+
+:is(.menu, .row-value) b {
+  font-weight: inherit;
 }

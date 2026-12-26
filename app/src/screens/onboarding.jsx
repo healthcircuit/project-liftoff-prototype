@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Moon } from 'lucide-react'
-import { Bubble, Document, Drop, Person } from '../icons.jsx'
+import { Bubble, Document, Person } from '../icons.jsx'
 import { store } from '../store.js'
-import { Button, Row, Screen } from '../ui.jsx'
+import { Button, Screen } from '../ui.jsx'
 import { Bot, Chat, Me } from './chat.jsx'
-import { Tile } from './home.jsx'
 
 export function Welcome() {
   return (
-    <main className="screen welcome">
+    <main className="screen glass welcome">
       <div className="logo" aria-hidden="true" />
       <h1>Health Circuit</h1>
       <p className="tagline">Connecting the Dots in Health.</p>
@@ -131,11 +129,11 @@ export function ProfileSetup() {
       tab={null}
       attach={false}
       action={
-        <Button kind="text" to="00.6">
+        <Button kind="text" to="01.1">
           Skip
         </Button>
       }
-      above={<Button to="00.6">Go to Home</Button>}
+      above={<Button to="01.1">Go to Home</Button>}
     >
       <Bot>What should I call you?</Bot>
       <Me>Ananya.</Me>
@@ -143,32 +141,5 @@ export function ProfileSetup() {
       <Me>Sleep and water. I slept 7h 30m and drank 500 mL today.</Me>
       <Bot>Saved both. Your Home screen is ready.</Bot>
     </Chat>
-  )
-}
-
-export function FirstHome() {
-  return (
-    <Screen
-      tab="Home"
-      footer={
-        <Button to="03" icon={Bubble}>
-          Log in Chat
-        </Button>
-      }
-    >
-      <div className="today first">
-        <h1>
-          Hi Ananya
-          <br />
-          Today
-        </h1>
-        <span>21 Jan 2027</span>
-      </div>
-      <div className="tiles first">
-        <Tile icon={Moon} title="Sleep" value="7h 30m" to="02.7" />
-        <Tile icon={Drop} title="Water" value="500 mL" to="02.6" />
-      </div>
-      <Row icon={Document} title="Upload your first record" to="02.1.6" />
-    </Screen>
   )
 }

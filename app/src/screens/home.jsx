@@ -4,7 +4,7 @@ import { href } from '../router.js'
 import { litres, store } from '../store.js'
 import { Row, Screen } from '../ui.jsx'
 
-export function Tile({ icon: Icon, title, value, sub, to }) {
+function Tile({ icon: Icon, title, value, sub, to }) {
   return (
     <a className="tile" href={href(to)}>
       <Icon />

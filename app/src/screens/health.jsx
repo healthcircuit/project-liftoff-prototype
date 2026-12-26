@@ -77,7 +77,7 @@ function Pick({ icon: Icon, label, to, onClick }) {
   return (
     <a className="pick" href={href(to)} onClick={onClick}>
       {Icon && <Icon />}
-      {label}
+      <span>{label}</span>
     </a>
   )
 }
