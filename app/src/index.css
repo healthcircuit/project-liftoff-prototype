@@ -4,7 +4,7 @@
 }
 
 body {
-  background: #c6f6fd;
+  background: #ebe8fb;
   font-family: 'Figtree Variable', system-ui, sans-serif;
 }
 
@@ -18,15 +18,16 @@ body {
 .screen {
   --w: min(440px, 60dvh);
   --u: calc(var(--w) / 100);
-  --blue: #0062f0;
-  --line: #6f8ff0;
-  --muted: #5a4585;
+  --accent: #007a63;
+  --line: #cfcbe8;
+  --muted: #5b5880;
+  --ink: #1f0a4a;
   position: relative;
   display: flex;
   flex-direction: column;
   width: var(--w);
   height: calc(var(--w) * 1.486);
-  background: #fff;
+  color: var(--ink);
   border: calc(var(--u) * 0.7) solid #210a7c;
   border-radius: calc(var(--u) * 4);
 }

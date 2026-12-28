@@ -71,7 +71,7 @@
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 2.6);
-  border-bottom: 1px solid #d5d6e6;
+  border-bottom: 1px solid #cfcbe8;
   font-size: calc(var(--u) * 6.4);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -93,7 +93,7 @@
 
 .brand button {
   margin-left: auto;
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .body {
@@ -125,7 +125,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line);
-  color: #57467c;
+  color: var(--muted);
   font-size: calc(var(--u) * 3.9);
   font-weight: 700;
 }
@@ -144,7 +144,7 @@
 }
 
 .tabs [aria-current] {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .tabs [aria-current] svg {
@@ -169,7 +169,7 @@
 
 .title .back {
   display: flex;
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .title .back .lucide-chevron-left {
@@ -187,11 +187,11 @@
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 1);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .screen .trends {
-  color: var(--blue);
+  color: var(--accent);
   font-size: calc(var(--u) * 4.2);
   font-weight: 600;
 }
@@ -246,14 +246,14 @@
   width: 100%;
   min-height: calc(var(--u) * 12);
   border-radius: calc(var(--u) * 2);
-  background: #0067ef;
+  background: #007a63;
   color: #fff;
   font-size: calc(var(--u) * 5.3);
   font-weight: 700;
 }
 
 .screen .btn.primary:hover {
-  background: #0059d0;
+  background: #006a56;
 }
 
 .screen .btn.danger {
@@ -273,7 +273,7 @@
 .screen .btn.text,
 .screen .btn.underlined {
   padding: 0;
-  color: var(--blue);
+  color: var(--accent);
   font-size: calc(var(--u) * 4.7);
   font-weight: 700;
 }
@@ -296,9 +296,9 @@
 .screen .btn.outline {
   width: 100%;
   min-height: calc(var(--u) * 11.8);
-  border: calc(var(--u) * 0.45) solid var(--blue);
+  border: calc(var(--u) * 0.45) solid var(--accent);
   border-radius: calc(var(--u) * 2);
-  color: var(--blue);
+  color: var(--accent);
   font-size: calc(var(--u) * 5);
   font-weight: 700;
 }
@@ -330,11 +330,11 @@
 a.row:hover,
 a.tile:hover,
 a.pick:hover {
-  background: #f3f8ff;
+  background: #f3f1fd;
 }
 
 .row-icon {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .screen .row-icon {
@@ -386,7 +386,7 @@ a.pick:hover {
 .screen .chevron {
   width: calc(var(--u) * 6.4);
   height: calc(var(--u) * 6.4);
-  color: #57467c;
+  color: var(--muted);
   stroke-width: 2.6;
 }
 
@@ -402,14 +402,6 @@ a.pick:hover {
 .tight .row {
   min-height: calc(var(--u) * 12.6);
   padding-block: calc(var(--u) * 0.8);
-}
-
-.hub {
-  padding-top: calc(var(--u) * 1.4);
-}
-
-.hub .row {
-  min-height: calc(var(--u) * 14.4);
 }
 
 .slim {
@@ -437,7 +429,7 @@ a.pick:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 2);
-  color: #000;
+  color: var(--ink);
   font-size: calc(var(--u) * 5.1);
   font-weight: 700;
   line-height: 1.25;
@@ -446,11 +438,11 @@ a.pick:hover {
 .row.fresh,
 .row.banner {
   border-color: #9cc9f5;
-  background: #e6f2fd;
+  background: #e3f5ec;
 }
 
 .row.fresh {
-  border-color: var(--blue);
+  border-color: var(--accent);
 }
 
 .row.warn {
@@ -480,7 +472,7 @@ a.pick:hover {
 }
 
 .badge.new {
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -492,8 +484,8 @@ a.pick:hover {
 .badge.active {
   margin-left: auto;
   padding: calc(var(--u) * 1.1) calc(var(--u) * 2.8);
-  background: #d3e6fd;
-  color: var(--blue);
+  background: #c9ecdc;
+  color: var(--accent);
   font-size: calc(var(--u) * 4);
 }
 
@@ -640,7 +632,7 @@ a.pick:hover {
   align-self: center;
   width: calc(var(--u) * 8.6);
   height: calc(var(--u) * 9);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .with-icons dt {
@@ -648,7 +640,7 @@ a.pick:hover {
 }
 
 .stats.with-icons dd {
-  color: #000;
+  color: var(--ink);
   font-size: calc(var(--u) * 5);
   font-weight: 700;
 }
@@ -662,7 +654,7 @@ a.pick:hover {
   gap: calc(var(--u) * 3);
   border: 1px solid var(--line);
   border-radius: calc(var(--u) * 2);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .search.round {
@@ -673,7 +665,7 @@ a.pick:hover {
 .search:focus-within,
 .composer:focus-within,
 .phone:focus-within {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
 }
 
 .screen input[type='text'],
@@ -685,7 +677,7 @@ a.pick:hover {
   border: 0;
   outline: 0;
   background: none;
-  color: #1c1033;
+  color: var(--ink);
   font: inherit;
   /* 16px stops iOS zooming in on focus. */
   font-size: max(16px, calc(var(--u) * 4.3));
@@ -701,7 +693,7 @@ a.pick:hover {
   display: flex;
   border: 0;
   background: none;
-  color: #57467c;
+  color: var(--muted);
 }
 
 .search button svg {
@@ -775,8 +767,8 @@ a.pick:hover {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e4f1fe;
-  color: var(--blue);
+  background: #e6e2fa;
+  color: var(--accent);
 }
 
 .disc .lucide-wifi-off {
@@ -839,7 +831,7 @@ a.pick:hover {
 
 .roomy small {
   margin-top: calc(var(--u) * 3);
-  color: #7d6f98;
+  color: var(--muted);
   font-size: calc(var(--u) * 4.3);
 }
 
@@ -918,12 +910,12 @@ a.pick:hover {
 .centered .sheet-head a {
   position: absolute;
   right: calc(var(--u) * 3.4);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .logout {
   margin: calc(var(--u) * -1) 0 calc(var(--u) * 4);
-  color: #57467c;
+  color: var(--muted);
   font-size: calc(var(--u) * 3.7);
   font-weight: 500;
   text-align: center;
@@ -958,13 +950,13 @@ a.pick:hover {
 }
 
 .menu li + li a {
-  border-top: 1px solid #d9d8e4;
+  border-top: 1px solid #cfcbe8;
 }
 
 .menu a > svg:first-child {
   width: calc(var(--u) * 8.4);
   height: calc(var(--u) * 8.4);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .menu span {
@@ -983,7 +975,7 @@ a.pick:hover {
 }
 
 .menu a .chevron {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .settings .menu a {
@@ -1019,7 +1011,7 @@ a.pick:hover {
 }
 
 .history .menu .chevron {
-  color: #6a35a8;
+  color: var(--muted);
 }
 
 /* Picks */
@@ -1043,7 +1035,7 @@ a.pick:hover {
 .pick svg {
   width: calc(var(--u) * 10);
   height: calc(var(--u) * 10);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .sheet .pick:not(:has(svg)) {
@@ -1078,7 +1070,7 @@ a.pick:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 4);
-  border: calc(var(--u) * 0.4) solid var(--blue);
+  border: calc(var(--u) * 0.4) solid var(--accent);
   border-radius: calc(var(--u) * 2);
   font-size: calc(var(--u) * 5);
 }
@@ -1095,7 +1087,7 @@ a.pick:hover {
 }
 
 .screen .phone input::placeholder {
-  color: #757087;
+  color: var(--muted);
 }
 
 .code {
@@ -1110,7 +1102,7 @@ a.pick:hover {
   height: calc(var(--u) * 14.4);
   display: grid;
   place-items: center;
-  border: calc(var(--u) * 0.5) solid var(--blue);
+  border: calc(var(--u) * 0.5) solid var(--accent);
   border-radius: calc(var(--u) * 2.6);
   font-size: calc(var(--u) * 7.4);
   font-weight: 700;
@@ -1124,7 +1116,7 @@ a.pick:hover {
 }
 
 .code:focus-within span {
-  background: #eef6ff;
+  background: #f3f1fd;
 }
 
 .resend {
@@ -1162,13 +1154,13 @@ a.pick:hover {
 }
 
 .consent li + li {
-  border-top: 1px solid var(--blue);
+  border-top: 1px solid var(--accent);
 }
 
 .consent svg {
   width: calc(var(--u) * 12.4);
   height: calc(var(--u) * 12.4);
-  color: var(--blue);
+  color: var(--accent);
   stroke-width: 1.4;
 }
 
@@ -1200,7 +1192,7 @@ a.pick:hover {
 }
 
 .today span {
-  color: #5f5b6e;
+  color: var(--muted);
   font-size: calc(var(--u) * 4.9);
   font-weight: 500;
   line-height: 1.7;
@@ -1217,14 +1209,14 @@ a.pick:hover {
   padding: calc(var(--u) * 2.4);
   display: flex;
   gap: calc(var(--u) * 2);
-  color: #000;
+  color: var(--ink);
 }
 
 .tile > svg {
   width: calc(var(--u) * 9);
   height: calc(var(--u) * 9);
   margin-top: calc(var(--u) * 2.6);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .tile span {
@@ -1245,7 +1237,7 @@ a.pick:hover {
 
 .tile small,
 .home-rows .row-sub {
-  color: #5f5b6e;
+  color: var(--muted);
   font-size: calc(var(--u) * 3.35);
   font-weight: 500;
   line-height: 1.2;
@@ -1269,7 +1261,7 @@ a.pick:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 1);
-  color: var(--blue);
+  color: var(--accent);
   font-size: calc(var(--u) * 4.2);
   font-weight: 700;
 }
@@ -1325,7 +1317,7 @@ a.pick:hover {
 
 .popover .menu li:first-child a {
   border-radius: calc(var(--u) * 1.4);
-  background: #e6f2fd;
+  background: #e3f5ec;
 }
 
 .popover .menu a {
@@ -1348,7 +1340,7 @@ a.pick:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid #7fb4f5;
+  border: 1px solid #cfcbe8;
   border-radius: calc(var(--u) * 3.6);
   font-size: calc(var(--u) * 3.3);
   font-weight: 600;
@@ -1360,8 +1352,8 @@ a.pick:hover {
 }
 
 .days [aria-current] {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -1397,7 +1389,7 @@ a.pick:hover {
   width: calc(var(--u) * 29);
   height: calc(var(--u) * 29);
   margin: calc(var(--u) * 3.4) 0 calc(var(--u) * 1.6);
-  color: var(--blue);
+  color: var(--accent);
   stroke-width: 1.2;
 }
 
@@ -1536,7 +1528,7 @@ a.pick:hover {
 
 .chart .axis {
   fill: none;
-  stroke: #8d86a3;
+  stroke: var(--muted);
   stroke-width: 1;
 }
 
@@ -1562,11 +1554,11 @@ a.pick:hover {
 
 .bars span {
   border-radius: calc(var(--u) * 1.8);
-  background: #0a8bff;
+  background: #4aae96;
 }
 
 .bars div:last-child span {
-  background: #0038ff;
+  background: #00604d;
 }
 
 .macro-bars dt {
@@ -1583,7 +1575,7 @@ a.pick:hover {
   height: calc(var(--u) * 2.4);
   overflow: hidden;
   border-radius: calc(var(--u) * 2);
-  background: #d6e4fb;
+  background: #d5d1ec;
 }
 
 .meter span {
@@ -1758,7 +1750,7 @@ a.pick:hover {
 
 .messages:not(.plain, .soft) .chevron,
 .other .chevron {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .messages .narrow .row-title {
@@ -1797,7 +1789,7 @@ a.pick:hover {
 .bubble svg {
   width: calc(var(--u) * 8.4);
   height: calc(var(--u) * 8.4);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .bubble small {
@@ -1902,7 +1894,7 @@ a.pick:hover {
 .help svg {
   width: calc(var(--u) * 21);
   height: calc(var(--u) * 21);
-  color: var(--blue);
+  color: var(--accent);
   stroke-width: 1.5;
 }
 
@@ -1914,7 +1906,7 @@ a.pick:hover {
 }
 
 .help p {
-  color: #57467c;
+  color: var(--muted);
   font-size: calc(var(--u) * 3.85);
   font-weight: 500;
 }
@@ -1925,7 +1917,7 @@ a.pick:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 3.4);
-  border: 1px solid #8a5cc0;
+  border: 1px solid #cfcbe8;
   border-radius: calc(var(--u) * 3.6);
 }
 
@@ -1938,7 +1930,7 @@ a.pick:hover {
   display: flex;
   border: 0;
   background: none;
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .composer > .send {
@@ -1947,7 +1939,7 @@ a.pick:hover {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #0a7bff;
+  background: #007a63;
   color: #fff;
 }
 
@@ -1957,7 +1949,7 @@ a.pick:hover {
 }
 
 .composer input::placeholder {
-  color: #6a35a8;
+  color: var(--muted);
 }
 
 /* Profile */
@@ -1980,16 +1972,10 @@ a.pick:hover {
   font-weight: 700;
 }
 
-.person h1 {
+.person h2 {
   font-size: calc(var(--u) * 6.8);
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-
-.person p {
-  color: var(--muted);
-  font-size: calc(var(--u) * 4.3);
-  font-weight: 500;
 }
 
 .switches label {
@@ -2023,7 +2009,7 @@ a.pick:hover {
 }
 
 .switches input:checked {
-  background-color: var(--blue);
+  background-color: var(--accent);
   background-position-x: calc(var(--u) * 6.9);
 }
 
@@ -2050,7 +2036,7 @@ a.pick:hover {
 .active-consent svg {
   width: calc(var(--u) * 11);
   height: calc(var(--u) * 11);
-  color: var(--blue);
+  color: var(--accent);
   stroke-width: 1.5;
 }
 
@@ -2085,69 +2071,10 @@ a.pick:hover {
   }
 }
 
-/* Glass screens have a white page, except Welcome. */
-body:has(.glass:not(.welcome), .viewer) {
-  background: #fff;
-}
-
-/* Welcome has a soft gradient page. */
-body:has(.welcome) {
-  background:
-    radial-gradient(38% 42% at 0% 26%, #c8ecfe, transparent),
-    radial-gradient(45% 30% at 100% 8%, #f4ecfd, transparent),
-    radial-gradient(40% 28% at 0% 70%, #dcdafe, transparent),
-    radial-gradient(34% 30% at 100% 50%, #c4e2fd, transparent),
-    radial-gradient(34% 20% at 100% 76%, #e6d8fe, transparent),
-    radial-gradient(60% 14% at 50% 100%, #e2f3fe, transparent),
-    linear-gradient(#e2f0fe, #e9ecfe 50%, #f0f3fe);
-  background-attachment: fixed;
-}
-
-/* Glass screens: a white card in a pale glass frame. */
-.screen.glass {
-  --rim: calc(var(--u) * 1.75);
-  --round: calc(var(--u) * 11.6);
-  isolation: isolate;
-  padding: var(--rim);
-  border: 0;
-  border-radius: var(--round);
-  background: linear-gradient(
-    140deg,
-    #bcecfe,
-    #d9effe 22%,
-    #ecdffd 45%,
-    #e3e2fd 62%,
-    #dbe9fe 78%,
-    #e6dafd
-  );
-  box-shadow:
-    inset 0 0 calc(var(--u) * 0.25) calc(var(--u) * 0.45) #fff,
-    0 0 calc(var(--u) * 0.3) rgb(110 130 190 / 40%),
-    0 calc(var(--u) * 1.5) calc(var(--u) * 6) rgb(90 110 170 / 16%);
-}
-
-.glass::before {
-  content: '';
-  position: absolute;
-  inset: var(--rim);
-  z-index: -1;
-  border-radius: calc(var(--round) - var(--rim));
-  background: #fff;
-}
-
 .screen.welcome {
   align-items: center;
   padding: calc(var(--u) * 1.1) calc(var(--u) * 5.7) calc(var(--u) * 11.1);
   text-align: center;
-}
-
-/* On phones the screen fills the display. */
-@media (max-width: 480px) and (orientation: portrait) {
-  .screen.glass {
-    --rim: 0px;
-    --round: 0px;
-    box-shadow: none;
-  }
 }
 
 /* Equal space sits above the logo and below the text. */
@@ -2176,7 +2103,7 @@ body:has(.welcome) {
 .intro {
   max-width: 14.5em;
   margin: calc(var(--u) * 3.7) 0 auto;
-  color: #4b0a82;
+  color: var(--muted);
   font-weight: 430;
   font-size: calc(var(--u) * 5.04);
   line-height: 1.22;
@@ -2190,16 +2117,16 @@ body:has(.welcome) {
   border: calc(var(--u) * 0.5) solid #f4faff;
   border-radius: calc(var(--u) * 7.6);
   background:
-    radial-gradient(calc(var(--u) * 46) calc(var(--u) * 8) at 24% 0, #38b6ff, transparent),
-    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 7.5) at 96% 4%, #a48eff, transparent),
-    radial-gradient(calc(var(--u) * 38) calc(var(--u) * 5.5) at 94% 100%, #3fdcff, transparent),
-    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 14) at 0 40%, #74c4ff, transparent),
-    radial-gradient(calc(var(--u) * 16) calc(var(--u) * 6) at 4% 90%, #6c94ff, transparent),
-    linear-gradient(#1f82ff, #005eff 58%, #0a6cff);
+    radial-gradient(calc(var(--u) * 46) calc(var(--u) * 8) at 24% 0, #1fa386, transparent),
+    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 7.5) at 96% 4%, #5cc3a8, transparent),
+    radial-gradient(calc(var(--u) * 38) calc(var(--u) * 5.5) at 94% 100%, #3dbd9f, transparent),
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 14) at 0 40%, #5cc3a8, transparent),
+    radial-gradient(calc(var(--u) * 16) calc(var(--u) * 6) at 4% 90%, #2f9f85, transparent),
+    linear-gradient(#0b957a, #007a63 58%, #00846b);
   background-origin: border-box;
   box-shadow:
-    0 0 calc(var(--u) * 0.4) rgb(60 130 255 / 55%),
-    0 calc(var(--u) * 2.2) calc(var(--u) * 2.6) calc(var(--u) * -1.2) rgb(56 130 255 / 52%);
+    0 0 calc(var(--u) * 0.4) rgb(0 122 99 / 55%),
+    0 calc(var(--u) * 2.2) calc(var(--u) * 2.6) calc(var(--u) * -1.2) rgb(0 110 90 / 52%);
   min-height: calc(var(--u) * 13.4);
   padding: 0 0 calc(var(--u) * 0.9);
   font-size: calc(var(--u) * 6.15);
@@ -2223,52 +2150,12 @@ body:has(.welcome) {
       0 0 / calc(var(--u) * 27) 100% no-repeat;
   box-shadow:
     inset 0 calc(var(--u) * 0.22) calc(var(--u) * 0.35) rgb(255 255 255 / 60%),
-    inset 0 calc(var(--u) * -0.22) calc(var(--u) * 0.35) rgb(150 225 255 / 70%),
+    inset 0 calc(var(--u) * -0.22) calc(var(--u) * 0.35) rgb(170 240 220 / 70%),
     inset 0 0 calc(var(--u) * 0.5) rgb(255 255 255 / 45%);
 }
 
 .screen.glass .btn.primary:hover {
   filter: brightness(1.08);
-}
-
-/* Clear glass sunk into the card: shaded under the top edge, with light caught along the bottom. */
-.glass :is(.phone, .search) {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid #a9bff2;
-  border-radius: calc(var(--u) * 7);
-  background:
-    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 6) at 78% 100%, #e0f8ff, transparent),
-    radial-gradient(calc(var(--u) * 30) calc(var(--u) * 6) at 12% 100%, #f1ebff, transparent),
-    linear-gradient(#edf3ff, #f7faff 45%, #fff);
-  background-origin: border-box;
-  box-shadow:
-    inset 0 calc(var(--u) * 0.9) calc(var(--u) * 1.8) rgb(60 92 200 / 20%),
-    inset calc(var(--u) * 0.5) 0 calc(var(--u) * 1.2) rgb(60 92 200 / 8%),
-    inset calc(var(--u) * -0.5) 0 calc(var(--u) * 1.2) rgb(60 92 200 / 8%),
-    0 calc(var(--u) * 0.4) calc(var(--u) * 0.2) #fff,
-    0 calc(var(--u) * 0.6) calc(var(--u) * 0.9) rgb(110 140 220 / 24%);
-}
-
-.glass :is(.phone, .search)::before {
-  content: '';
-  position: absolute;
-  inset: calc(var(--u) * 1.1) calc(var(--u) * 0.8) calc(var(--u) * 0.6);
-  z-index: -1;
-  border-radius: calc(var(--u) * 6);
-  background:
-    url('./assets/glint-rise.svg') right calc(var(--u) * -9) bottom calc(var(--u) * -13.4) / calc(var(--u) * 27) calc(var(--u) * 27) no-repeat,
-    radial-gradient(
-        circle at calc(var(--u) * 13) calc(var(--u) * -19.4),
-        transparent calc(var(--u) * 32.2),
-        rgb(255 255 255 / 45%) calc(var(--u) * 32.5),
-        rgb(255 255 255 / 65%) calc(var(--u) * 38)
-      )
-      100% 0 / calc(var(--u) * 40) 100% no-repeat,
-    linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 55%));
-  box-shadow:
-    inset 0 calc(var(--u) * -0.3) calc(var(--u) * 0.4) #fff,
-    inset 0 calc(var(--u) * 0.25) calc(var(--u) * 0.6) rgb(60 90 200 / 8%);
 }
 
 .glass :is(.phone, .search) {
@@ -2279,29 +2166,6 @@ body:has(.welcome) {
   height: calc(var(--u) * 13);
 }
 
-/* The same sunken glass, for each digit, consent icon and the message box. */
-.glass .code span,
-.glass .consent svg,
-.glass .composer {
-  border: 1px solid #a9bff2;
-  border-radius: calc(var(--u) * 4);
-  background:
-    radial-gradient(calc(var(--u) * 5) calc(var(--u) * 4) at 82% 100%, #fff 20%, transparent),
-    radial-gradient(calc(var(--u) * 12) calc(var(--u) * 5) at 75% 100%, #e0f8ff, transparent),
-    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 5) at 8% 100%, #f1ebff, transparent),
-    linear-gradient(#edf3ff, #f7faff 45%, #fff);
-  box-shadow:
-    inset 0 calc(var(--u) * 0.9) calc(var(--u) * 1.8) rgb(60 92 200 / 20%),
-    inset calc(var(--u) * 0.4) 0 calc(var(--u) * 1) rgb(60 92 200 / 8%),
-    inset calc(var(--u) * -0.4) 0 calc(var(--u) * 1) rgb(60 92 200 / 8%),
-    inset 0 calc(var(--u) * -0.3) calc(var(--u) * 0.4) #fff,
-    0 calc(var(--u) * 0.6) calc(var(--u) * 0.9) rgb(110 140 220 / 24%);
-}
-
-.glass .code:focus-within span {
-  border-color: var(--blue);
-}
-
 /* Slightly shorter rows make room for the taller button. */
 .glass .consent li {
   min-height: calc(var(--u) * 21);
@@ -2309,7 +2173,7 @@ body:has(.welcome) {
 }
 
 .glass .consent li + li {
-  border-top-color: #d5e0fb;
+  border-top-color: #cfcbe8;
 }
 
 .glass .consent svg {
@@ -2346,14 +2210,14 @@ body:has(.welcome) {
   height: calc(var(--u) * 10.8);
   border: calc(var(--u) * 0.4) solid #f4faff;
   background:
-    radial-gradient(calc(var(--u) * 7) calc(var(--u) * 4) at 28% 0, #38b6ff, transparent),
-    radial-gradient(calc(var(--u) * 5) calc(var(--u) * 4.5) at 100% 10%, #a48eff, transparent),
-    radial-gradient(calc(var(--u) * 7) calc(var(--u) * 3.6) at 80% 100%, #3fdcff, transparent),
-    linear-gradient(#1f82ff, #005eff 58%, #0a6cff);
+    radial-gradient(calc(var(--u) * 7) calc(var(--u) * 4) at 28% 0, #1fa386, transparent),
+    radial-gradient(calc(var(--u) * 5) calc(var(--u) * 4.5) at 100% 10%, #5cc3a8, transparent),
+    radial-gradient(calc(var(--u) * 7) calc(var(--u) * 3.6) at 80% 100%, #3dbd9f, transparent),
+    linear-gradient(#0b957a, #007a63 58%, #00846b);
   background-origin: border-box;
   box-shadow:
-    0 0 calc(var(--u) * 0.4) rgb(60 130 255 / 55%),
-    0 calc(var(--u) * 1.2) calc(var(--u) * 1.6) calc(var(--u) * -0.7) rgb(56 130 255 / 52%);
+    0 0 calc(var(--u) * 0.4) rgb(0 122 99 / 55%),
+    0 calc(var(--u) * 1.2) calc(var(--u) * 1.6) calc(var(--u) * -0.7) rgb(0 110 90 / 52%);
 }
 
 .glass .send::before {
@@ -2367,163 +2231,12 @@ body:has(.welcome) {
     radial-gradient(circle at 80% 105%, transparent calc(var(--u) * 7.4), rgb(255 255 255 / 22%) calc(var(--u) * 7.6));
   box-shadow:
     inset 0 calc(var(--u) * 0.2) calc(var(--u) * 0.3) rgb(255 255 255 / 60%),
-    inset 0 calc(var(--u) * -0.2) calc(var(--u) * 0.3) rgb(150 225 255 / 70%),
+    inset 0 calc(var(--u) * -0.2) calc(var(--u) * 0.3) rgb(170 240 220 / 70%),
     inset 0 0 calc(var(--u) * 0.4) rgb(255 255 255 / 45%);
 }
 
 .glass .composer > .send:hover {
   filter: brightness(1.08);
-}
-
-.glass :is(.bubble, .help) {
-  --tint: linear-gradient(155deg, #f0e8ff, #dccdff);
-  --light: #f8dcff;
-  --deep: rgb(120 84 240 / 30%);
-  position: relative;
-  isolation: isolate;
-  border: calc(var(--u) * 0.4) solid #fff;
-  border-radius: calc(var(--u) * 5);
-  background:
-    radial-gradient(calc(var(--u) * 22) calc(var(--u) * 5) at 90% 100%, var(--light), transparent),
-    var(--tint);
-  background-origin: border-box;
-  box-shadow:
-    0 0 calc(var(--u) * 0.35) rgb(120 100 230 / 55%),
-    0 calc(var(--u) * 1.6) calc(var(--u) * 2.4) calc(var(--u) * -1) rgb(110 100 220 / 42%);
-  font-weight: 500;
-}
-
-/* The bubble's inner pane: a glint, a curved reflection and a lit edge. */
-.glass :is(.bubble, .help)::before {
-  content: '';
-  position: absolute;
-  inset: calc(var(--u) * 0.45);
-  z-index: -1;
-  border-radius: calc(var(--u) * 4.2);
-  background:
-    url('./assets/glint-rise.svg') left calc(var(--u) * -7) top calc(var(--u) * -8) / calc(var(--u) * 18) calc(var(--u) * 18) no-repeat,
-    radial-gradient(
-        circle at calc(var(--u) * 22) calc(var(--u) * 26),
-        transparent calc(var(--u) * 26),
-        rgb(255 255 255 / 38%) calc(var(--u) * 26.3),
-        rgb(255 255 255 / 55%) calc(var(--u) * 32)
-      )
-      0 0 / calc(var(--u) * 22) 100% no-repeat,
-    linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 6%) 50%, transparent);
-  box-shadow:
-    inset 0 calc(var(--u) * 0.2) calc(var(--u) * 0.35) #fff,
-    inset 0 calc(var(--u) * -0.2) calc(var(--u) * 0.35) rgb(255 255 255 / 90%),
-    inset 0 0 calc(var(--u) * 0.8) rgb(255 255 255 / 70%),
-    0 0 calc(var(--u) * 0.35) var(--deep);
-}
-
-.glass .bubble.me {
-  --tint: linear-gradient(155deg, #dff4ff, #b4deff);
-  --light: #c2fcff;
-  --deep: rgb(30 130 240 / 30%);
-}
-
-/* Info cards and the bell: mostly white, with a lit rim and a faint tint along the bottom. */
-.screen.glass :is(.card, .tile, .row, .pick, .stats, .settings, .switches, :where(.history) .menu, .brand button) {
-  border: 1px solid #d3dffa;
-  border-radius: calc(var(--u) * 3.2);
-  background:
-    radial-gradient(calc(var(--u) * 26) calc(var(--u) * 5) at 92% 100%, #f0fcff, transparent),
-    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 5) at 6% 100%, #f9f6ff, transparent),
-    #fff;
-  box-shadow:
-    inset 0 0 0 calc(var(--u) * 0.4) #fff,
-    0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(80 130 255 / 16%);
-}
-
-.screen.glass :is(a.tile, a.row, a.pick, .brand button):hover {
-  border-color: #a9bff2;
-}
-
-.screen.glass .row:is(.fresh, .banner) {
-  border-color: #b5d6fb;
-  background: linear-gradient(#f3f9ff, #e8f3ff);
-}
-
-.screen.glass .row.fresh {
-  border-color: #6fa8f8;
-}
-
-.screen.glass .row.warn {
-  border-color: #f9d3c6;
-  background: linear-gradient(#fff9f6, #fff1ea);
-}
-
-/* Glass lettering in the header and on pages with tabs: the text keeps its color, with a white shine on each line. */
-.glass .brand span,
-.glass:has(.tabs, .error)
-  :is(
-    .title h1,
-    .section,
-    .facts :is(dt, dd),
-    .xray :is(h2, small, p),
-    .notice :is(h2, p),
-    .help :is(h2, p),
-    .person :is(h1, p),
-    .caption,
-    .hero :is(strong, p),
-    .stats :is(dt, dd),
-    .panel h2,
-    .added :is(h2, p),
-    .range :is(h2, strong, p),
-    .active-consent p,
-    .withdraw :is(h2, p),
-    .history h2,
-    .today h1,
-    .today span,
-    .tile :is(b, strong, small),
-    .row-title,
-    .row-sub,
-    .row-value b,
-    .review,
-    .pick span,
-    .popover h2,
-    .menu b,
-    .tabs span
-  ) {
-  --shine: 0.65;
-  background:
-    linear-gradient(
-        176deg,
-        rgb(255 255 255 / calc(var(--shine) * 50%)) 22%,
-        rgb(255 255 255 / calc(var(--shine) * 23%)) 49%,
-        transparent 51%,
-        transparent 66%,
-        rgb(255 255 255 / calc(var(--shine) * 15%)) 86%
-      )
-      0 0 / 100% 1lh,
-    linear-gradient(currentColor, currentColor);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Small text gets less shine, so it stays readable. */
-.glass:has(.tabs, .error) :is(.today span, .facts dt, .details dd, .xray :is(small, p), .notice p, .help p, .person p, .caption, .hero p, .stats dd, .added p, .range p, .active-consent p, .withdraw p, .tile small, .row-sub, .review, .tabs span) {
-  --shine: 0.2;
-}
-
-/* Badges sit inside shining text but keep their own color. */
-.glass .badge {
-  -webkit-text-fill-color: currentColor;
-}
-
-/* Glass header: a bright pane with a glint, faint tints and a lit lower edge. */
-.glass .brand {
-  border-bottom-color: #d3dffa;
-  border-radius: calc(var(--round) - var(--rim)) calc(var(--round) - var(--rim)) 0 0;
-  background:
-    linear-gradient(115deg, transparent 52%, rgb(255 255 255 / 85%) 52.5% 60%, transparent 60.5%),
-    radial-gradient(calc(var(--u) * 40) calc(var(--u) * 14) at 100% 0, #effbff, transparent),
-    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 14) at 0 100%, #f8f5ff, transparent),
-    linear-gradient(#fff, #fafcff);
-  box-shadow:
-    inset 0 calc(var(--u) * -0.4) calc(var(--u) * 0.3) #fff,
-    0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(80 130 255 / 10%);
 }
 
 /* The bell */
@@ -2546,13 +2259,13 @@ body:has(.welcome) {
   margin: 0;
   padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4) calc(var(--u) * 1.8);
   gap: calc(var(--u) * 1.4);
-  border-top-color: #d3dffa;
+  border-top-color: #cfcbe8;
   border-radius: 0 0 calc(var(--round) - var(--rim)) calc(var(--round) - var(--rim));
   box-shadow:
     inset 0 calc(var(--u) * 0.5) calc(var(--u) * 0.2) #fff,
-    inset 0 calc(var(--u) * 1.2) calc(var(--u) * 1.4) calc(var(--u) * -0.7) rgb(80 130 255 / 16%),
+    inset 0 calc(var(--u) * 1.2) calc(var(--u) * 1.4) calc(var(--u) * -0.7) rgb(110 100 180 / 16%),
     inset 0 calc(var(--u) * -0.8) calc(var(--u) * 1.4) calc(var(--u) * -0.6) rgb(150 120 255 / 14%),
-    0 calc(var(--u) * -0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(80 130 255 / 12%);
+    0 calc(var(--u) * -0.8) calc(var(--u) * 1.6) calc(var(--u) * -0.8) rgb(110 100 180 / 12%);
 }
 
 /* Pop-ups stay inside the glass frame. */
@@ -2582,7 +2295,7 @@ body:has(.welcome) {
 }
 
 .glass .below-bar .scrim {
-  background: rgb(40 55 120 / 20%);
+  background: rgb(60 50 110 / 20%);
 }
 
 .glass .popover .menu a {
@@ -2590,11 +2303,11 @@ body:has(.welcome) {
 }
 
 .glass .popover .menu li + li a {
-  border-top-color: #d5e0fb;
+  border-top-color: #cfcbe8;
 }
 
 .glass .popover .menu li:first-child a {
-  border: 1px solid #b5d6fb;
+  border: 1px solid #cfcbe8;
   border-radius: calc(var(--u) * 3.2);
   background: linear-gradient(#f3f9ff, #e8f3ff);
 }
@@ -2616,11 +2329,11 @@ body:has(.welcome) {
     #fff;
   box-shadow:
     inset 0 calc(var(--u) * 0.5) calc(var(--u) * 0.2) #fff,
-    0 calc(var(--u) * -0.8) calc(var(--u) * 2.4) rgb(80 130 255 / 16%);
+    0 calc(var(--u) * -0.8) calc(var(--u) * 2.4) rgb(110 100 180 / 16%);
 }
 
 .glass .sheet .menu li + li a {
-  border-top-color: #d5e0fb;
+  border-top-color: #cfcbe8;
 }
 
 /* Search matches the phone number field. */
@@ -2634,11 +2347,11 @@ body:has(.welcome) {
 }
 
 .screen.glass .search input::placeholder {
-  color: #757087;
+  color: var(--muted);
 }
 
-/* Rows on Health, Medical records and Profile share one size. */
-.screen.glass :is(.hub, .search + .stack, .person + .stack) .row {
+/* Rows on Medical records */
+.screen.glass .search + .stack .row {
   min-height: calc(var(--u) * 16);
   padding: calc(var(--u) * 0.8) calc(var(--u) * 3) calc(var(--u) * 0.8) calc(var(--u) * 3.8);
   gap: calc(var(--u) * 2);
@@ -2671,13 +2384,13 @@ body:has(.welcome) {
 .glass .card .facts > div,
 .glass .card.facts > div {
   min-height: calc(var(--u) * 12.4);
-  border-color: #d5e0fb;
+  border-color: #cfcbe8;
 }
 
 .screen.glass :is(.card, .lines) .row {
   min-height: calc(var(--u) * 14.4);
   border: 0;
-  border-top: 1px solid #d5e0fb;
+  border-top: 1px solid #cfcbe8;
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -2718,12 +2431,6 @@ body:has(.welcome) {
   width: 100%;
 }
 
-.glass .help::before {
-  background:
-    url('./assets/glint-rise.svg') left calc(var(--u) * -7) top calc(var(--u) * -8) / calc(var(--u) * 18) calc(var(--u) * 18) no-repeat,
-    linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 6%) 50%, transparent);
-}
-
 .glass .messages .row.narrow {
   width: 82%;
 }
@@ -2746,11 +2453,6 @@ body:has(.welcome) {
     0 calc(var(--u) * 1.2) calc(var(--u) * 2) calc(var(--u) * -0.9) rgb(60 130 240 / 35%);
 }
 
-/* Fits the longest title on one line. */
-.glass .person + .stack .row-title {
-  font-size: calc(var(--u) * 4.6);
-}
-
 /* The phone number page's button keeps its width and has the proportions of the one on Welcome. */
 .screen.glass:has(.phone) .btn.primary {
   min-height: calc(var(--u) * 13.8);
@@ -2770,7 +2472,7 @@ body:has(.welcome) {
 
 .glass .facts > div,
 .glass .stats > div {
-  border-color: #d5e0fb;
+  border-color: #cfcbe8;
 }
 
 /* Seven details fit on Personal details. */
@@ -2808,7 +2510,7 @@ body:has(.welcome) {
 
 .glass :is(.settings, .history) li,
 .glass .switches label {
-  border-bottom-color: #d5e0fb;
+  border-bottom-color: #cfcbe8;
 }
 
 .glass :is(.settings, .history) li:last-child {
@@ -2823,28 +2525,26 @@ body:has(.welcome) {
 
 /* Days of the week */
 .glass .days li {
-  border-color: #d3dffa;
-  background: linear-gradient(#fff 40%, #f3f8ff);
-  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.2) calc(var(--u) * -0.7) rgb(80 130 255 / 22%);
+  border-color: #cfcbe8;
+  background: linear-gradient(#fff 40%, #f3f1fd);
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.2) calc(var(--u) * -0.7) rgb(110 100 180 / 22%);
 }
 
 .glass .days [aria-current] {
   border-color: #f4faff;
   background:
-    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 4) at 25% 0, #4db4ff, transparent),
-    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 4) at 85% 100%, #3fc4ff, transparent),
-    linear-gradient(#1f82ff, #005eff 58%, #0a6cff);
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 4) at 25% 0, #1fa386, transparent),
+    radial-gradient(calc(var(--u) * 9) calc(var(--u) * 4) at 85% 100%, #1fa386, transparent),
+    linear-gradient(#0b957a, #007a63 58%, #00846b);
   background-origin: border-box;
   box-shadow:
-    0 0 calc(var(--u) * 0.4) rgb(60 130 255 / 55%),
-    0 calc(var(--u) * 0.9) calc(var(--u) * 1.4) calc(var(--u) * -0.6) rgb(56 130 255 / 50%);
+    0 0 calc(var(--u) * 0.4) rgb(0 122 99 / 55%),
+    0 calc(var(--u) * 0.9) calc(var(--u) * 1.4) calc(var(--u) * -0.6) rgb(0 110 90 / 50%);
 }
 
-/* One soft shine over the big numbers, with room for letters such as g that hang below the line. */
+/* Room for letters such as g that hang below the line. */
 .screen.glass .hero strong {
-  --shine: 0.45;
   padding-bottom: 0.12em;
-  background-size: 100% 100%, auto;
 }
 
 .glass .hero p {
@@ -2857,12 +2557,12 @@ body:has(.welcome) {
 
 /* Bars */
 .glass .bars span {
-  background: linear-gradient(#66c2ff, #0a8bff 55%);
+  background: linear-gradient(#8ad3bf, #4aae96 55%);
   box-shadow: inset 0 0 calc(var(--u) * 0.6) rgb(255 255 255 / 55%);
 }
 
 .glass .bars div:last-child span {
-  background: linear-gradient(#4a86ff, #0038ff 55%);
+  background: linear-gradient(#0b957a, #00604d 55%);
 }
 
 /* The disc behind large icons */
@@ -2870,12 +2570,12 @@ body:has(.welcome) {
   border: calc(var(--u) * 0.5) solid #fff;
   background:
     linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 10%) 50%, transparent),
-    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 12) at 80% 100%, #d8fbff, transparent),
-    linear-gradient(155deg, #edf6ff, #d6e9ff);
+    radial-gradient(calc(var(--u) * 24) calc(var(--u) * 12) at 80% 100%, #e3f8ef, transparent),
+    linear-gradient(155deg, #f3f1fd, #ddd7f7);
   background-origin: border-box;
   box-shadow:
-    0 0 calc(var(--u) * 0.4) rgb(70 130 240 / 40%),
-    0 calc(var(--u) * 1.6) calc(var(--u) * 2.8) calc(var(--u) * -1.2) rgb(70 130 240 / 28%);
+    0 0 calc(var(--u) * 0.4) rgb(110 100 180 / 40%),
+    0 calc(var(--u) * 1.6) calc(var(--u) * 2.8) calc(var(--u) * -1.2) rgb(110 100 180 / 28%);
 }
 
 .glass .roomy:not(.red) .disc {
@@ -2932,12 +2632,12 @@ body:has(.welcome) {
 
 .screen.glass .btn.outline {
   min-height: calc(var(--u) * 12.6);
-  border: 1px solid #a9bff2;
+  border: 1px solid #cfcbe8;
   border-radius: calc(var(--u) * 7.6);
-  background: linear-gradient(#fff 45%, #f0f6ff);
+  background: linear-gradient(#fff 45%, #f1effc);
   box-shadow:
     inset 0 0 0 calc(var(--u) * 0.4) #fff,
-    0 calc(var(--u) * 1) calc(var(--u) * 1.8) calc(var(--u) * -0.9) rgb(80 130 255 / 28%);
+    0 calc(var(--u) * 1) calc(var(--u) * 1.8) calc(var(--u) * -0.9) rgb(110 100 180 / 28%);
 }
 
 /* Chats opened from a tracker: replies get bubbles like the other chats. */
@@ -3076,9 +2776,9 @@ body:has(.welcome) {
 
 .screen.glass :is(.btn.primary, .composer > .send):active {
   box-shadow:
-    0 0 calc(var(--u) * 0.3) rgb(60 130 255 / 55%),
+    0 0 calc(var(--u) * 0.3) rgb(0 122 99 / 55%),
     0 0 0 transparent,
-    inset 0 0 calc(var(--u) * 2) calc(var(--u) * 0.3) rgb(0 30 120 / 50%);
+    inset 0 0 calc(var(--u) * 2) calc(var(--u) * 0.3) rgb(0 50 40 / 50%);
 }
 
 .screen.glass .btn.danger:active {
@@ -3091,6 +2791,500 @@ body:has(.welcome) {
 
 .screen.glass .btn.outline:active {
   box-shadow:
-    inset 0 0 calc(var(--u) * 1.8) calc(var(--u) * 0.2) rgb(60 100 200 / 32%),
+    inset 0 0 calc(var(--u) * 1.8) calc(var(--u) * 0.2) rgb(110 100 180 / 32%),
     0 0 0 transparent;
+}
+
+/* Lavender glass, from the design system: clear panes float on a lavender page. Every page uses it. */
+.screen.glass.lavender {
+  --rim: 0px;
+  --round: calc(var(--u) * 4);
+  isolation: isolate;
+  border: 0;
+  text-shadow: 0 calc(var(--u) * 0.25) calc(var(--u) * 0.5) rgb(110 100 180 / 22%);
+}
+
+/* On phones the screen fills the display. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .screen.glass.lavender {
+    --round: 0px;
+  }
+}
+
+.glass.lavender :is(.btn:is(.primary, .danger), .badge, .days [aria-current]) {
+  text-shadow: none;
+}
+
+/* Each pane has a double rim, with light caught in two corners. */
+.screen.glass.lavender
+  :is(
+    .brand,
+    .brand button,
+    .tile,
+    .row,
+    .pick,
+    .card,
+    .stats,
+    .settings,
+    .switches,
+    .search,
+    .phone,
+    .bubble,
+    .help,
+    .composer,
+    .tabs,
+    :where(.history) .menu,
+    :where(.code) span,
+    :where(.days) li,
+    :where(.consent) svg
+  ) {
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: calc(var(--u) * 5.6);
+  background:
+    radial-gradient(calc(var(--u) * 12) calc(var(--u) * 6) at 3% 4%, rgb(255 255 255 / 85%), transparent),
+    radial-gradient(calc(var(--u) * 12) calc(var(--u) * 6) at 97% 96%, rgb(255 255 255 / 85%), transparent),
+    linear-gradient(165deg, rgb(255 255 255 / 50%), rgb(236 236 251 / 45%) 50%, rgb(255 255 255 / 35%));
+  background-color: var(--fill, transparent);
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.35) rgb(190 187 226 / 35%),
+    inset 0 0 0 calc(var(--u) * 0.6) rgb(255 255 255 / 85%),
+    inset 0 0 0 calc(var(--u) * 0.95) rgb(190 187 226 / 22%),
+    inset 0 0 calc(var(--u) * 2) rgb(255 255 255 / 60%),
+    0 0 calc(var(--u) * 0.3) rgb(130 125 185 / 50%),
+    0 calc(var(--u) * 1) calc(var(--u) * 2.2) rgb(110 100 180 / 20%);
+}
+
+.screen.glass.lavender :is(a.tile, a.row, a.pick, a.card, .brand button):hover {
+  filter: brightness(1.03);
+}
+
+/* Medium weight throughout */
+.glass.lavender
+  :is(
+    h1,
+    h2,
+    .tagline,
+    .tile b,
+    .tile strong,
+    .row-title,
+    .row-value,
+    .lead .row-sub,
+    .review,
+    .trends,
+    .bubble,
+    .pick,
+    .hero strong,
+    .range strong,
+    .stats :is(dt, dd),
+    .facts dd,
+    .menu a,
+    .switches label,
+    .code span,
+    .phone span,
+    .btn,
+    .brand,
+    .tabs
+  ) {
+  font-weight: 500;
+}
+
+.glass.lavender :is(.today span, .tile small, :where(:not(.lead) > .row) .row-sub) {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.glass.lavender .brand {
+  height: calc(var(--u) * 16.6);
+  margin: calc(var(--u) * 3.4) calc(var(--u) * 2.1) 0;
+  padding: 0 calc(var(--u) * 3.6);
+  font-size: calc(var(--u) * 7);
+}
+
+.glass.lavender .brand .logo {
+  width: calc(var(--u) * 9.6);
+}
+
+.screen.glass.lavender .brand button {
+  width: calc(var(--u) * 12.4);
+  height: calc(var(--u) * 12.4);
+  border-radius: 50%;
+}
+
+.glass.lavender .brand button svg {
+  width: calc(var(--u) * 7.8);
+  height: calc(var(--u) * 7.8);
+}
+
+.glass.lavender .body {
+  padding: 0 calc(var(--u) * 4) calc(var(--u) * 4);
+}
+
+.glass.lavender .today {
+  padding: calc(var(--u) * 4) calc(var(--u) * 1.8) calc(var(--u) * 3.4);
+}
+
+.glass.lavender .tiles {
+  gap: calc(var(--u) * 1.6);
+}
+
+.glass.lavender .tile {
+  min-height: calc(var(--u) * 23.2);
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 2) calc(var(--u) * 2.6) calc(var(--u) * 4);
+  color: inherit;
+}
+
+.glass.lavender .tile > svg {
+  width: calc(var(--u) * 8.4);
+  height: calc(var(--u) * 8.4);
+  margin-top: calc(var(--u) * 1.2);
+}
+
+.glass.lavender .home-rows {
+  margin-top: calc(var(--u) * 3.2);
+  gap: calc(var(--u) * 3);
+}
+
+.glass.lavender .home-rows .row {
+  min-height: calc(var(--u) * 15.6);
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 4);
+  gap: calc(var(--u) * 3);
+}
+
+.glass.lavender .row-icon {
+  stroke-width: 1.5;
+}
+
+.glass.lavender .tabs {
+  height: calc(var(--u) * 17.6);
+  margin: 0 calc(var(--u) * 2.1) calc(var(--u) * 3);
+  color: #4a4770;
+  font-size: calc(var(--u) * 4.2);
+}
+
+.screen.glass.lavender .tabs {
+  border-radius: calc(var(--u) * 7);
+}
+
+.glass.lavender .popover::before {
+  border-bottom-color: #f8f7ff;
+}
+
+/* The header floats, so the shade covers the whole screen and the pop-up opens below the bell. */
+.glass.lavender .below-bar {
+  top: 0;
+  border-radius: var(--round);
+}
+
+.glass.lavender .popover {
+  top: calc(var(--u) * 22.6);
+  background: linear-gradient(#f8f7ff, #efecfc);
+  box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 4) rgb(60 50 110 / 25%);
+}
+
+.glass.lavender .popover::before {
+  right: calc(var(--u) * 7);
+}
+
+.glass.lavender .popover .menu li:first-child a {
+  border-color: #d5d0f2;
+  background: linear-gradient(#f8f7ff, #efecfc);
+}
+
+/* Titles and links on lavender pages */
+.glass.lavender .title {
+  min-height: calc(var(--u) * 14);
+  margin: 0;
+  padding: 0 calc(var(--u) * 1.4) 0 calc(var(--u) * 1.8);
+}
+
+.glass.lavender .title h1 {
+  font-size: calc(var(--u) * 7);
+}
+
+.actions {
+  display: flex;
+  gap: calc(var(--u) * 5);
+}
+
+.glass.lavender .review svg {
+  width: calc(var(--u) * 4.6);
+  height: calc(var(--u) * 4.6);
+  stroke-width: 2.4;
+}
+
+/* Health and Profile: grouped cards */
+.glass.lavender .body:has(.groups) {
+  padding-bottom: calc(var(--u) * 2.4);
+}
+
+.glass.lavender .groups {
+  gap: calc(var(--u) * 1.9);
+}
+
+.screen.glass.lavender .card:is(.lines, .details, .facts) {
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 5);
+}
+
+.screen.glass.lavender :is(.card, .lines) .row.row {
+  min-height: calc(var(--u) * 10.4);
+  padding: 0;
+  gap: calc(var(--u) * 3.6);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* A groove: a soft line with light under it. */
+.screen.glass.lavender :is(.card, .lines) :is(.row.row + .row, .facts + .row.row) {
+  border-top: 1px solid rgb(178 174 218 / 60%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 80%);
+}
+
+.glass.lavender .groups .row-icon {
+  width: calc(var(--u) * 8.6);
+  height: calc(var(--u) * 8.6);
+  stroke-width: 1.7;
+}
+
+.glass.lavender .groups .chevron {
+  width: calc(var(--u) * 5.6);
+  height: calc(var(--u) * 5.6);
+  color: var(--accent);
+  stroke-width: 2.2;
+}
+
+.glass.lavender .groups.quiet .chevron {
+  color: var(--muted);
+}
+
+.screen.glass.lavender :is(.card, .lines) .row.row:has(.row-sub) {
+  min-height: calc(var(--u) * 12.4);
+}
+
+/* Category names on Health */
+.glass.lavender .groups .section {
+  margin: calc(var(--u) * 0.8) calc(var(--u) * 1.8) calc(var(--u) * -0.4);
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 500;
+}
+
+.glass.lavender .groups .section:first-child {
+  margin-top: 0;
+}
+
+.glass.lavender .groups .pick {
+  min-height: calc(var(--u) * 16.6);
+  gap: calc(var(--u) * 0.6);
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 500;
+}
+
+.glass.lavender .groups .pick svg {
+  width: calc(var(--u) * 7.6);
+  height: calc(var(--u) * 7.6);
+}
+
+/* Profile */
+.glass.lavender .person {
+  min-height: calc(var(--u) * 18);
+  margin: 0;
+  padding: calc(var(--u) * 2) calc(var(--u) * 5);
+}
+
+.glass.lavender .person > span {
+  width: calc(var(--u) * 13.4);
+  background: #d3f0e2;
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.4) rgb(110 100 180 / 25%);
+  color: inherit;
+  font-size: calc(var(--u) * 5.8);
+  font-weight: 500;
+}
+
+.glass.lavender .person h2 {
+  font-size: calc(var(--u) * 5);
+}
+
+.glass.lavender .person .review {
+  margin-top: calc(var(--u) * 0.4);
+}
+
+.screen.glass.lavender .plan {
+  min-height: calc(var(--u) * 18.4);
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 4.6) calc(var(--u) * 2) calc(var(--u) * 5);
+  align-items: flex-start;
+  gap: calc(var(--u) * 3);
+}
+
+.glass.lavender .plan .review {
+  margin-top: calc(var(--u) * 0.6);
+}
+
+.badge.premium {
+  display: block;
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 2.8);
+  background: var(--accent);
+  color: #fff;
+  font-size: calc(var(--u) * 3.8);
+  font-weight: 500;
+  text-shadow: none;
+}
+
+/* Chat: green bubbles for the user, purple for replies. */
+.glass.lavender .messages {
+  padding-top: 0;
+  gap: calc(var(--u) * 2.2);
+}
+
+.day {
+  align-self: center;
+  color: var(--muted);
+  font-size: calc(var(--u) * 3.5);
+}
+
+.glass.lavender :is(.bubble, .help) {
+  --fill: #e2d0fb;
+}
+
+.glass.lavender .bubble.me {
+  --fill: #bfebd6;
+}
+
+.glass.lavender :is(.bubble, .help)::before {
+  content: none;
+}
+
+.glass.lavender .bubble {
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 4.4);
+  font-size: calc(var(--u) * 4.3);
+}
+
+.glass.lavender .bubble:has(.row, .review) {
+  width: 81%;
+  max-width: none;
+}
+
+.glass.lavender .bubble:has(.row) {
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 2.8);
+  /* Lines the text up with the other bubbles. The row resets it. */
+  text-indent: calc(var(--u) * 1.6);
+}
+
+.screen.glass.lavender .bubble .row {
+  --fill: #ebe8fb;
+  text-indent: 0;
+  margin-top: calc(var(--u) * 1.8);
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  gap: calc(var(--u) * 2.4);
+}
+
+.glass.lavender .bubble .row-icon {
+  align-self: flex-start;
+}
+
+.glass.lavender .help p {
+  color: var(--muted);
+}
+
+/* Message box */
+.screen.glass.lavender .composer {
+  height: calc(var(--u) * 11.4);
+  padding: 0 calc(var(--u) * 0.6) 0 calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 5.7);
+}
+
+.glass.lavender .composer > :first-child {
+  padding-right: calc(var(--u) * 2.6);
+  border-right: 1px solid rgb(178 174 218 / 60%);
+}
+
+.glass.lavender .composer input::placeholder {
+  color: var(--muted);
+}
+
+.glass.lavender .composer .mic {
+  padding: 0 calc(var(--u) * 3);
+}
+
+.screen.glass.lavender .composer > .send {
+  width: calc(var(--u) * 9.4);
+  height: calc(var(--u) * 9.4);
+  border-color: #fff;
+  background: linear-gradient(#0b957a, #007a63);
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.4) rgb(0 90 72 / 30%);
+}
+
+.glass.lavender .sheet {
+  background: linear-gradient(#f8f7ff, #efecfc);
+}
+
+/* Tracker and detail pages are fuller, so the title and footer give some height back. */
+.glass.lavender.dense .body {
+  padding-bottom: calc(var(--u) * 1);
+}
+
+.glass.lavender.dense:has(.panel) .body {
+  padding-bottom: calc(var(--u) * 3);
+}
+
+.glass.lavender.dense .title {
+  min-height: calc(var(--u) * 11.6);
+}
+
+.glass.lavender .footer {
+  padding-inline: calc(var(--u) * 4);
+}
+
+.glass.lavender .footer:has(.composer) {
+  padding-inline: calc(var(--u) * 3.1);
+}
+
+/* Highlighted rows */
+.glass.lavender .row:is(.fresh, .banner) {
+  --fill: #c4ebd9;
+}
+
+.glass.lavender .row.warn {
+  --fill: #fbd3c6;
+}
+
+/* Fields */
+.screen.glass.lavender :is(.search.search, .phone.phone) {
+  border-radius: calc(var(--u) * 6.3);
+}
+
+.screen.glass.lavender .code.code span {
+  border-radius: calc(var(--u) * 3.6);
+}
+
+.screen.glass.lavender .code:focus-within span {
+  border-color: var(--accent);
+}
+
+.screen.glass.lavender .consent.consent svg {
+  border-radius: calc(var(--u) * 4);
+}
+
+.glass.lavender .consent li + li {
+  border-top-color: var(--line);
+}
+
+/* Days of the week */
+.screen.glass.lavender .days.days li {
+  border-radius: calc(var(--u) * 3.4);
+}
+
+.screen.glass.lavender .days.days [aria-current] {
+  background: linear-gradient(#0b957a, #007a63);
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.4) rgb(0 90 72 / 30%);
+}
+
+/* The photo chat has the most messages, so its bubbles are smaller. */
+.glass.lavender .soft .bubble {
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 3.6);
+  font-size: calc(var(--u) * 3.95);
+}
+
+.glass.lavender .soft {
+  gap: calc(var(--u) * 1.1);
 }

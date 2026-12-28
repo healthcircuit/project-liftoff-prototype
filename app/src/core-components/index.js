@@ -1,4 +1,4 @@
-// Each of these stands alone and uses no other component.
+// Each of these stands alone, except PersonCard, which uses MoreLink.
 export { Badge } from './Badge.jsx'
 export { BarChart } from './BarChart.jsx'
 export { Button } from './Button.jsx'
@@ -18,6 +18,7 @@ export { Logo } from './Logo.jsx'
 export { Menu } from './Menu.jsx'
 export { Bot, FileMessage, Me, StatusMessage } from './Message.jsx'
 export { MeterList } from './MeterList.jsx'
+export { MoreLink } from './MoreLink.jsx'
 export { Notice } from './Notice.jsx'
 export { PersonCard } from './PersonCard.jsx'
 export { PhoneInput } from './PhoneInput.jsx'

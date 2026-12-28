@@ -8,7 +8,7 @@ import { TitleBar } from './TitleBar.jsx'
 export function Screen({ tab, notifications = false, back, title, action, footer, overlay, dense, children }) {
   const [showNotifications, setShowNotifications] = useState(notifications)
   return (
-    <main className={`screen glass${dense ? ' dense' : ''}`}>
+    <main className={`screen glass lavender${dense ? ' dense' : ''}`}>
       <div className="page" inert={Boolean(overlay) || showNotifications}>
         <Header onBell={tab && (() => setShowNotifications(true))} />
         <div className="body">

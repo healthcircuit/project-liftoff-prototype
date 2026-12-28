@@ -1,5 +1,16 @@
 import { useState } from 'react'
-import { Bell, ClipboardPlus, Download, Leaf, LogOut, Pill, Settings as Gear, ShieldCheck, Trash2 } from 'lucide-react'
+import {
+  Bell,
+  Download,
+  HeartPulse,
+  IdCard,
+  Leaf,
+  LogOut,
+  Settings as Gear,
+  ShieldCheck,
+  Sparkle,
+  Trash2,
+} from 'lucide-react'
 import { Row, Screen, Sheet, Source, SwitchList } from '../composite-components/index.js'
 import {
   Badge,
@@ -7,6 +18,7 @@ import {
   Card,
   Facts,
   Menu,
+  MoreLink,
   Notice,
   PersonCard,
   SectionTitle,
@@ -14,7 +26,7 @@ import {
   Text,
   TextBlock,
 } from '../core-components/index.js'
-import { Bubble, Inhaler, Lungs, Person, ZipFolder } from '../icons.jsx'
+import { Bubble, Inhaler, Lungs, TargetArrow, ZipFolder } from '../icons.jsx'
 import { resetStore, store } from '../store.js'
 
 const updateInChat = (
@@ -25,13 +37,27 @@ const updateInChat = (
 
 export function Profile() {
   return (
-    <Screen tab="Profile" footer={updateInChat}>
-      <PersonCard initials="AS" name="Ananya Singh" detail="32 years · Patna" />
-      <Stack>
-        <Row icon={Person} title="Personal details" sub="Age, height and blood group" to="04.1" />
-        <Row icon={ClipboardPlus} title="Medical history & allergies" sub="1 condition · 1 allergy" to="04.2" />
-        <Row icon={Pill} title="Current medications" sub="1 medication" to="04.3" />
-        <Row icon={Gear} title="Account settings" sub="Notifications, privacy and data" to="04.5" />
+    <Screen tab="Profile" title="Profile">
+      <Stack className="groups quiet">
+        <PersonCard initials="AS" name="Ananya Singh" to="04.4" />
+        <Row
+          icon={Sparkle}
+          title="My Plan"
+          sub="30 days of free premium"
+          note={<MoreLink>Manage plan</MoreLink>}
+          value={<Badge kind="premium">Premium</Badge>}
+          chevron={false}
+          className="plan"
+        />
+        <Card className="lines">
+          <Row icon={IdCard} title="Personal details" to="04.1" />
+          <Row icon={HeartPulse} title="Health history" to="04.2" />
+          <Row icon={TargetArrow} title="Goals & preferences" />
+        </Card>
+        <Card className="lines">
+          <Row icon={ShieldCheck} title="Privacy & consent" to="04.5.2" />
+          <Row icon={Gear} title="Account settings" to="04.5" />
+        </Card>
       </Stack>
     </Screen>
   )

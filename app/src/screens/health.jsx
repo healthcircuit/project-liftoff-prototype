@@ -5,6 +5,7 @@ import {
   HeartPulse,
   Moon,
   Plus,
+  Search,
   Soup,
   Upload,
   Wheat,
@@ -27,6 +28,7 @@ import {
   Button,
   Card,
   Hero,
+  IconButton,
   LineChart,
   MeterList,
   SectionTitle,
@@ -79,12 +81,25 @@ const low = <Badge kind="low">Low</Badge>
 
 export function Health() {
   return (
-    <Screen tab="Health">
-      <Stack className="hub">
-        <Row icon={Document} title="Medical records" sub="Reports and prescriptions" to="02.1" />
-        <Row icon={Activity} title="Vitals" sub="Blood pressure, heart rate and more" to="02.2" />
-        <Row icon={TestTubeLevel} title="Biomarkers" sub="Lab results over time" to="02.3" />
-        <Row icon={AppleLeaf} title="Nutrition" sub="Meals, calories and macros" to="02.4" />
+    <Screen
+      tab="Health"
+      title="Health"
+      action={<IconButton to="02.1" label="Search records" icon={Search} className="compose" />}
+    >
+      <Stack className="groups">
+        <SectionTitle>Healthcare</SectionTitle>
+        <Card className="lines">
+          <Row icon={Document} title="Medical records" sub="Reports and prescriptions" to="02.1" />
+        </Card>
+        <SectionTitle>Fitness & Wellness</SectionTitle>
+        <Card className="lines">
+          <Row icon={AppleLeaf} title="Nutrition" sub="Meals, calories and macros" to="02.4" />
+        </Card>
+        <SectionTitle>Health Tracking</SectionTitle>
+        <Card className="lines">
+          <Row icon={Activity} title="Vitals" sub="Blood pressure, heart rate and more" to="02.2" />
+          <Row icon={TestTubeLevel} title="Biomarkers" sub="Lab results over time" to="02.3" />
+        </Card>
         <Picks
           items={[
             { icon: Scale, label: 'Weight', to: '02.5' },
@@ -114,8 +129,8 @@ export function Vitals() {
 }
 
 const PRESSURE = [
-  { name: 'Systolic', color: '#0a3fd6', data: [117, 119, 116, 117, 120, 119, 118] },
-  { name: 'Diastolic', color: '#0fae9e', data: [74, 75, 74, 75, 78, 77, 76] },
+  { name: 'Systolic', color: '#007a63', data: [117, 119, 116, 117, 120, 119, 118] },
+  { name: 'Diastolic', color: '#7a55f5', data: [74, 75, 74, 75, 78, 77, 76] },
 ]
 
 export function BloodPressure() {
@@ -209,7 +224,7 @@ export function Haemoglobin() {
         <LineChart
           label="Haemoglobin rose from 13.1 in July to 13.5 in October and 13.8 in January."
           days={['Jul', 'Oct', 'Jan']}
-          series={[{ name: 'Haemoglobin', color: '#0a3fd6', data: [13.1, 13.5, 13.8] }]}
+          series={[{ name: 'Haemoglobin', color: '#007a63', data: [13.1, 13.5, 13.8] }]}
           min={12}
           max={13.8}
           height={128}
@@ -325,8 +340,8 @@ export function NutritionTrends() {
       <SectionTitle>Daily macro averages</SectionTitle>
       <MeterList
         items={[
-          ['Protein', '70 g', 35, '#0a86ff'],
-          ['Carbs', '205 g', 84, '#00d5c4'],
+          ['Protein', '70 g', 35, '#007a63'],
+          ['Carbs', '205 g', 84, '#4fbfa3'],
           ['Fat', '60 g', 27, '#7a55f5'],
         ]}
       />
@@ -368,7 +383,7 @@ export function WeightTrends() {
         <LineChart
           label="Weight fell from 68.8 kg on 15 January to 68.4 kg on 21 January."
           days={DAYS}
-          series={[{ name: 'Weight', color: '#0a3fd6', data: [68.8, 68.7, 68.6, 68.7, 68.6, 68.5, 68.4] }]}
+          series={[{ name: 'Weight', color: '#007a63', data: [68.8, 68.7, 68.6, 68.7, 68.6, 68.5, 68.4] }]}
           min={67.9}
           max={68.9}
           height={128}

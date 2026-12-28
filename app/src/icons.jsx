@@ -139,6 +139,20 @@ export const WaterDrop = icon(
   </>,
 )
 
+export const HeartBell = icon(
+  <>
+    <path d="M5.8 9a6.2 6.2 0 0 1 12.4 0c0 4.2 1.4 5.6 2.6 6.8a.9.9 0 0 1-.6 1.5H3.8a.9.9 0 0 1-.6-1.5C4.4 14.6 5.8 13.2 5.8 9Z" />
+    <path d="M12 23.2 9.6 20.9a1.4 1.4 0 0 1 2.4-1.6 1.4 1.4 0 0 1 2.4 1.6Z" fill="currentColor" strokeWidth="0.6" />
+  </>,
+)
+
+export const TargetArrow = icon(
+  <>
+    <path d="M19.3 9.5a9 9 0 1 1-4.8-4.8M15.3 11.6a4.5 4.5 0 1 1-2.9-2.9" />
+    <path d="m11 13 7-7V3l3-2v2h2l-2 3h-3" />
+  </>,
+)
+
 export const HomeTab = icon(
   <path d="M3 10.6a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6a2 2 0 0 1 .7 1.5V19a2 2 0 0 1-2 2h-2.5a1 1 0 0 1-1-1v-3.5a3.5 3.5 0 0 0-7 0V20a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2Z" />,
 )

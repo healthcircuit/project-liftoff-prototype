@@ -1,11 +1,14 @@
-export function PersonCard({ initials, name, detail }) {
+import { href } from '../router.js'
+import { MoreLink } from './MoreLink.jsx'
+
+export function PersonCard({ initials, name, to }) {
   return (
-    <div className="person">
+    <a className="card person" href={href(to)}>
       <span>{initials}</span>
       <div>
-        <h1>{name}</h1>
-        <p>{detail}</p>
+        <h2>{name}</h2>
+        <MoreLink>Edit profile</MoreLink>
       </div>
-    </div>
+    </a>
   )
 }

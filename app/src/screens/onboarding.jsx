@@ -6,7 +6,7 @@ import { store } from '../store.js'
 
 export function Welcome() {
   return (
-    <main className="screen glass welcome">
+    <main className="screen glass lavender welcome">
       <Logo />
       <h1>Health Circuit</h1>
       <p className="tagline">Connecting the Dots in Health.</p>

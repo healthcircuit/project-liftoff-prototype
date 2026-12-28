@@ -21,11 +21,12 @@ import {
   IconButton,
   Me,
   Menu,
+  MoreLink,
   Picture,
   StatusMessage,
   Text,
 } from '../core-components/index.js'
-import { BubbleDots, Cuff, Photo, Scale, TestTubeLevel, WaterDrop } from '../icons.jsx'
+import { BubbleDots, Cuff, Document, Photo, Scale, TestTubeLevel, WaterDrop } from '../icons.jsx'
 import { navigate } from '../router.js'
 
 export function NewChat() {
@@ -42,16 +43,31 @@ export function NewChat() {
   )
 }
 
+const latestReport = (
+  <>
+    <Text kind="day">Today</Text>
+    <Me>Show me my latest blood test.</Me>
+    <Bot>
+      Here’s your latest report.
+      <Row
+        icon={Document}
+        title="Blood test"
+        sub="18 Jan 2027"
+        note={<MoreLink>View report</MoreLink>}
+        to="02.1.1"
+        chevron={false}
+      />
+    </Bot>
+    <Me>Anything left to review?</Me>
+    <Bot>
+      You have 3 results to confirm.
+      <MoreLink to="02.3.3">Review results</MoreLink>
+    </Bot>
+  </>
+)
+
 export function Conversation() {
-  return (
-    <ChatScreen>
-      <Me>What was my last blood test?</Me>
-      <Bot>Your latest blood test was on 18 January 2027.</Bot>
-      <Row icon={TestTubeLevel} title="Blood test" sub="18 Jan 2027" to="02.1.1" className="narrow" />
-      <Me>I have a newer report.</Me>
-      <Bot>Tap + to attach it here.</Bot>
-    </ChatScreen>
-  )
+  return <ChatScreen>{latestReport}</ChatScreen>
 }
 
 const CHATS = [
@@ -68,7 +84,7 @@ export function ChatHistory() {
     <Screen
       tab="Chat"
       title="Chat history"
-      back={<IconButton to="03" label="Back" icon={ArrowLeft} className="back" />}
+      back={<IconButton to="03.1" label="Back" icon={ArrowLeft} className="back" />}
       action={<IconButton to="03" label="New chat" icon={SquarePen} className="compose" />}
     >
       <SearchBox round label="Search chats" value={query} onChange={setQuery} />
@@ -100,8 +116,7 @@ export function Attachments() {
         </Sheet>
       }
     >
-      <Me>I have a newer report.</Me>
-      <Bot>Tap + to attach it here.</Bot>
+      {latestReport}
     </ChatScreen>
   )
 }
@@ -230,7 +245,6 @@ export const LogSleep = () => (
 export const LogMeal = () => (
   <LogChat
     back="02.4"
-    send={false}
     me="I had 2 rotis, a bowl of dal and half a bowl of paneer curry for lunch."
     bot="Logged lunch in Nutrition."
     icon={Utensils}
@@ -243,7 +257,7 @@ export const LogMeal = () => (
 
 export function LogMealPhoto() {
   return (
-    <ChatScreen back="02.4" tone="soft" send={false} dense>
+    <ChatScreen back="02.4" tone="soft" dense>
       <Picture src={lunch} alt="A steel plate with rotis, dal and paneer curry" />
       <Me>Lunch</Me>
       <Bot>I see roti, dal and paneer curry. How many rotis did you have?</Bot>

@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { History, SquarePen } from 'lucide-react'
+import { Clock, SquarePen } from 'lucide-react'
 import { IconButton, Me } from '../core-components/index.js'
 import { Composer } from './Composer.jsx'
 import { Screen } from './Screen.jsx'
 
-const history = <IconButton to="03.2" label="Chat history" icon={History} className="back" />
-
+// Chats opened from another page pass "back". The others show the history and new chat buttons.
 export function ChatScreen({
   title = 'Chat',
-  back = history,
+  back,
   tab = 'Chat',
   action,
   above,
   empty,
   attach = true,
-  send = true,
   tone = '',
   overlay,
   dense,
@@ -44,8 +42,11 @@ export function ChatScreen({
       dense={dense}
       action={
         action ??
-        (back === history && (
-          <IconButton to="03" label="New chat" icon={SquarePen} className="compose" onClick={() => setSent([])} />
+        (back === undefined && (
+          <span className="actions">
+            <IconButton to="03.2" label="Chat history" icon={Clock} className="compose" />
+            <IconButton to="03" label="New chat" icon={SquarePen} className="compose" onClick={() => setSent([])} />
+          </span>
         ))
       }
       footer={
@@ -56,7 +57,6 @@ export function ChatScreen({
             onChange={setDraft}
             onSubmit={submit}
             attachTo={attach ? '03.3' : undefined}
-            send={Boolean(send || draft)}
           />
         </>
       }

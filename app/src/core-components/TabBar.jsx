@@ -5,7 +5,7 @@ import { href } from '../router.js'
 const TABS = [
   ['Home', HomeTab, '01.1'],
   ['Health', Heart, '02'],
-  ['Chat', Bubble, '03'],
+  ['Chat', Bubble, '03.1'],
   ['Profile', Person, '04'],
 ]
 
